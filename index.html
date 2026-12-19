@@ -1,55 +1,364 @@
+Index
+ · HTML
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="CSS/styles.css ">
-    <title>Animated flex cards</title>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>FnaF Files</title>
+ 
+   <script>document.documentElement.classList.add('js');</script>
+   
+   <!-- Tipografias -->
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Jersey+10&display=swap" rel="stylesheet">
+   
+   <!-- CSS - LENIS -->
+   <link rel="icon" href="MEDIA/IMG/logofreddycirculosvg.svg" type="svg">
+   <link rel="stylesheet" href="CSS/styles.css"/>
+   <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.min.css" />
+ 
+   <!-- TAILWIND -->
+   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+   <style type="text/tailwindcss">
+      @theme static {
+         --color-fondo: #1A1A1A;
+         --color-detalles: #ff0176;
+         --color-botones: #9201f6;
+         --color-texto: #FFF9F2;
+ 
+         --font-titulos: 'Jersey 10', sans-serif;
+         --font-texto: 'EB Garamond', serif;
+      }
+   </style>
+ 
+   <!-- MODELO 3D -->
+   <script type="importmap">
+      {
+         "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+         }
+      }
+   </script>
 </head>
-<body>
-<div class="wrapper">
-   <div class="container">
-      <input type="radio" name="slide" id="c1" checked>
-      <label for="c1" class="card">
-         <div class="row">
-            <div class="icon">1</div>
-            <div class="description">
-               <h4>nombre</h4>
-               <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p>
+ 
+<body class="bg-fondo font-texto text-texto antialiased">
+ 
+   <header class="fixed inset-x-0 top-0 z-30 border-b border-texto/15 bg-fondo/40 text-texto backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4">
+      <a href="#inicio" class="font-titulos text-2xl leading-tight md:text-3xl"> FnaF <span class="text-detalles">Files</span></a>
+         <nav aria-label="Principal">
+            <ul class="hidden gap-8 font-texto text-base font-medium md:flex">
+               <li><a href="#" class="transition-colors hover:text-detalles">Cronologia</a></li>
+               <li><a href="#" class="transition-colors hover:text-detalles">Historia</a></li>
+               <li><a href="#" class="transition-colors hover:text-detalles">Personajes</a></li>
+               <li><a href="#" class="transition-colors hover:text-detalles">Libros</a></li>
+            </ul>
+         </nav>
+      </div>
+   </header>
+ 
+   <!-- PUERTA DE SEGURIDAD -->
+ 
+   <section id="inicio" class="portada relative h-[100svh] overflow-clip bg-fondo">
+      <div id="freddy-3d" class="portada-foto pointer-events-none absolute inset-0 h-full w-full bg-black"></div>
+      <div class="absolute inset-0 bg-fondo/25"></div>
+ 
+      <div class="relative mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-16 text-texto md:pb-24">
+         <p class="portada-sub text-base font-semibold uppercase tracking-[0.3em] text-detalles">FNAF</p>
+         <h1 class="portada-titulo mt-4 font-titulos text-7xl leading-[1.02] md:text-9xl"> <span class="linea"><span class="linea-texto">Freddy</span></span> <span class="linea"><span class="linea-texto text-detalles">Fazbear</span></span></h1>
+         <p class="portada-sub mt-6 max-w-md font-texto text-xl">You check behind the doors</p>
+      </div>
+ 
+      <div class="persiana" aria-hidden="true">
+         <img src="MEDIA/IMG/persiana gigante.webp" alt="" class="absolute inset-0 h-full w-full object-cover object-bottom">
+         <p class="persiana-aviso">↓ Ábreles la puerta ↓</p>
+      </div>
+   </section>
+ 
+   <div class="flex h-screen w-full items-center justify-center">
+    <div class="flex h-100 flex-nowrap justify-start">
+      <input type="radio" name="slide" id="c1" class="peer hidden" checked>
+         <label for="c1" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf1.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
+            <div class="flex flex-nowrap">
+               <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">1</div>
+               <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
+               <h4 class="font-titulos text-xl uppercase text-texto">Five Nights at Freddy's</h4>
+               <p class="pt-1.25 text-texto/70">La desaparición de cinco niños</p>
+               </div>
             </div>
-         </div>
-      </label>
-      <input type="radio" name="slide" id="c2" >
-      <label for="c2" class="card">
-         <div class="row">
-            <div class="icon">2</div>
-            <div class="description">
-               <h4>nombre</h4>
-               <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p>
+         </label>
+      </div>
+      <div class="flex h-100 flex-nowrap justify-start">
+      <input type="radio" name="slide" id="c2" class="peer hidden">
+         <label for="c2" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf2.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
+            <div class="flex flex-nowrap">
+               <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">2</div>
+               <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
+               <h4 class="font-titulos text-xl uppercase text-texto">Five Nights at Freddy's 2</h4>
+               <p class="pt-1.25 text-texto/70">La mordida del 87</p>
+               </div>
             </div>
-         </div>
-      </label>
-      <input type="radio" name="slide" id="c3" >
-      <label for="c3" class="card">
-         <div class="row">
-            <div class="icon">3</div>
-            <div class="description">
-               <h4>nombre</h4>
-               <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p>
+         </label>
+      </div>
+      <div class="flex h-100 flex-nowrap justify-start">
+      <input type="radio" name="slide" id="c3" class="peer hidden">
+         <label for="c3" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf3.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
+            <div class="flex flex-nowrap">
+               <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">3</div>
+               <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
+               <h4 class="font-titulos text-xl uppercase text-texto">Five Nights at Freddy's 3</h4>
+               <p class="pt-1.25 text-texto/70">Springtrap y el incendio</p>
+               </div>
             </div>
-         </div>
-      </label>
-      <input type="radio" name="slide" id="c4" >
-      <label for="c4" class="card">
-         <div class="row">
-            <div class="icon">4</div>
-            <div class="description">
-               <h4>nombre</h4>
-               <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Quisquam, quod.</p>
+         </label>
+      </div>
+      <div class="flex h-100 flex-nowrap justify-start">
+      <input type="radio" name="slide" id="c4" class="peer hidden">
+         <label for="c4" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf4.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
+            <div class="flex flex-nowrap">
+               <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">4</div>
+               <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
+               <h4 class="font-titulos text-xl uppercase text-texto">Five Nights at Freddy's 4</h4>
+               <p class="pt-1.25 text-texto/70">La mordida del 83</p>
+               </div>
             </div>
-         </div>
-        </label>
-    </div>
-</div>
+         </label>
+      </div>
+      <div class="flex h-100 flex-nowrap justify-start">
+      <input type="radio" name="slide" id="c5" class="peer hidden">
+         <label for="c5" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnafsl.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
+            <div class="flex flex-nowrap">
+               <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">SL</div>
+               <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
+               <h4 class="font-titulos text-xl uppercase text-texto">Sister Location</h4>
+               <p class="pt-1.25 text-texto/70">Elizabeth y el accidente con Circus Baby</p>
+               </div>
+            </div>
+         </label>
+      </div>
+   </div>
+ 
+   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+   <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+   <script src="JS/script.js"></script>
+
+   <script type="module">
+   import * as THREE from 'three';
+   import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+   // ---------- AJUSTES ----------
+   const MODEL_URL = 'MEDIA/freddy-3d.glb';
+   const LOOK_DOWN = 0.4;        // radianes. Negativo si lo ves mirando hacia arriba
+   const SCROLL_END = '+=800';   // px de scroll que dura el giro (igualar al end de la persiana)
+   const EYE_SPACING = 0.09;     // separación del centro a cada ojo (eje X)
+   const EYE_Y       = 0.0002;     // altura (sube/baja)
+   const EYE_Z       = 0.45;     // qué tan adelante, como fracción de la profundidad del modelo
+   const EYE_SIZE    = 0.008;    // tamaño del punto
+   const EYE_RANGE   = 0.012;    // cuánto se mueven dentro de la cuenca
+   const FLICKER = true;
+
+   // ---------- ESCENA ----------
+   const container = document.getElementById('freddy-3d');
+
+   const scene = new THREE.Scene();
+   scene.background = new THREE.Color(0x000000);
+   scene.fog = new THREE.FogExp2(0x000000, 0.08);
+
+   // ---------- CÁMARA ----------
+   const camera = new THREE.PerspectiveCamera(
+      45,
+      container.clientWidth / container.clientHeight,
+      0.1,
+      1000
+   );
+   camera.position.set(0, 0, 5);
+
+   // ---------- RENDERER ----------
+   const renderer = new THREE.WebGLRenderer({ antialias: true });
+   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+   renderer.setSize(container.clientWidth, container.clientHeight, false);
+   renderer.shadowMap.enabled = true;
+   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+   renderer.toneMapping = THREE.ACESFilmicToneMapping;
+   renderer.toneMappingExposure = 0.9;
+   renderer.domElement.style.width = '100%';
+   renderer.domElement.style.height = '100%';
+   container.appendChild(renderer.domElement);
+
+   // ---------- LUCES ----------
+   scene.add(new THREE.AmbientLight(0x1a1f33, 0.08));
+
+   const keyLight = new THREE.SpotLight(0xffe2b8, 120, 0, Math.PI / 6, 0.6, 1.5);
+   keyLight.position.set(2.5, 6, 2);
+   keyLight.castShadow = true;
+   keyLight.shadow.mapSize.set(2048, 2048);
+   keyLight.shadow.bias = -0.0005;
+   keyLight.shadow.normalBias = 0.02;
+   scene.add(keyLight);
+   scene.add(keyLight.target);
+
+   const rimPink = new THREE.DirectionalLight(0x4b1b7a, 0.9);
+   rimPink.position.set(-5, 2, -3);
+   scene.add(rimPink);
+
+   const rimPurple = new THREE.DirectionalLight(0x4b1b7a, 0.9);
+   rimPurple.position.set(5, 1, -4);
+   scene.add(rimPurple);
+
+   const fill = new THREE.PointLight(0x2233aa, 1.5, 20);
+   fill.position.set(0, -2, 4);
+   scene.add(fill);
+
+   // ---------- PIVOT ----------
+   const pivot = new THREE.Group();
+   scene.add(pivot);
+
+   // ---------- OJOS ----------
+   const eyeMat = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0,
+      toneMapped: false,   // que el blanco no se apague con el tone mapping
+      fog: false,
+      depthWrite: false
+   });
+   const eyeGeo = new THREE.SphereGeometry(1, 16, 16);
+   const eyeL = new THREE.Mesh(eyeGeo, eyeMat);
+   const eyeR = new THREE.Mesh(eyeGeo, eyeMat);
+   pivot.add(eyeL, eyeR);
+
+   const eyeBase = { l: new THREE.Vector3(), r: new THREE.Vector3(), range: 0 };
+   let eyesVisible = false;
+
+   // ---------- ANIMACIÓN CON EL SCROLL ----------
+   // De mirar hacia abajo a la posición original; al llegar, se encienden los ojos
+   function setupScrollAnimation() {
+      if (!window.gsap || !window.ScrollTrigger) {
+         pivot.rotation.x = LOOK_DOWN;
+         eyesVisible = true;
+         return;
+      }
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.fromTo(pivot.rotation,
+         { x: LOOK_DOWN },
+         {
+            x: 0,
+            ease: 'none',
+            immediateRender: true,   // aplica el ángulo inicial desde el primer frame
+            scrollTrigger: {
+               trigger: '#inicio',   // la portada
+               start: 'top top',     // empieza en scroll 0
+               end: SCROLL_END,
+               scrub: 1,
+               onUpdate: (self) => { eyesVisible = self.progress > 0.97; }
+            }
+         }
+      );
+   }
+
+   // ---------- MODELO ----------
+   const loader = new GLTFLoader();
+   loader.load(
+      MODEL_URL,
+      (gltf) => {
+         const model = gltf.scene;
+
+         model.traverse((node) => {
+            if (node.isMesh) {
+               node.castShadow = true;
+               node.receiveShadow = true;
+            }
+         });
+
+         // Centrar y escalar automáticamente
+         const box = new THREE.Box3().setFromObject(model);
+         const size = box.getSize(new THREE.Vector3());
+         const center = box.getCenter(new THREE.Vector3());
+         model.position.sub(center);
+
+         const maxDim = Math.max(size.x, size.y, size.z);
+         const fov = camera.fov * (Math.PI / 180);
+         const dist = (maxDim / 2) / Math.tan(fov / 2) * 1.4;
+         camera.position.set(0, 0, dist);
+         camera.lookAt(0, 0, 0);
+         camera.far = dist * 10;
+         camera.updateProjectionMatrix();
+
+         // Ajusta la luz al tamaño real del modelo
+         keyLight.position.set(maxDim * 0.5, maxDim * 1.2, maxDim * 0.4);
+         keyLight.target.position.set(0, 0, 0);
+         keyLight.distance = dist * 4;
+
+         // Posición y tamaño de los ojos según el modelo
+         eyeL.scale.setScalar(EYE_SIZE * maxDim);
+         eyeR.scale.setScalar(EYE_SIZE * maxDim);
+         eyeBase.l.set(-EYE_SPACING * maxDim, EYE_Y * maxDim, EYE_Z * size.z);
+         eyeBase.r.set( EYE_SPACING * maxDim, EYE_Y * maxDim, EYE_Z * size.z);
+         eyeBase.range = EYE_RANGE * maxDim;
+
+         // El modelo ya centrado va dentro del pivot, que es el que rota
+         pivot.add(model);
+
+         setupScrollAnimation();
+         if (window.ScrollTrigger) ScrollTrigger.refresh();
+      },
+      undefined,
+      (error) => console.error('Error cargando el modelo:', error)
+   );
+
+   // ---------- RESIZE ----------
+   window.addEventListener('resize', () => {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h, false);
+   });
+
+   // ---------- BUCLE DE RENDER ----------
+   const baseIntensity = keyLight.intensity;
+   const clock = new THREE.Clock();
+   const eyeOffset = new THREE.Vector2();
+   const eyeTarget = new THREE.Vector2();
+   let nextEyeMove = 0;
+
+   function animate() {
+      requestAnimationFrame(animate);
+      const t = clock.getElapsedTime();
+
+      if (FLICKER) {
+         keyLight.intensity = baseIntensity * (Math.random() > 0.86 ? 0.2 : 1);
+      }
+
+      // Fundido de los ojos
+      eyeMat.opacity += ((eyesVisible ? 1 : 0) - eyeMat.opacity) * 0.06;
+
+      // Movimiento: cada 1-3 s elige una nueva mirada y se desliza hacia ella
+      if (eyesVisible && t > nextEyeMove) {
+         eyeTarget.set(Math.random() * 2 - 1, Math.random() * 2 - 1);
+         nextEyeMove = t + 1 + Math.random() * 2;
+      }
+      eyeOffset.lerp(eyeTarget, 0.08);
+
+      eyeL.position.set(
+         eyeBase.l.x + eyeOffset.x * eyeBase.range,
+         eyeBase.l.y + eyeOffset.y * eyeBase.range,
+         eyeBase.l.z
+      );
+      eyeR.position.set(
+         eyeBase.r.x + eyeOffset.x * eyeBase.range,
+         eyeBase.r.y + eyeOffset.y * eyeBase.range,
+         eyeBase.r.z
+      );
+
+      renderer.render(scene, camera);
+   }
+   animate();
+</script>
 </body>
 </html>
