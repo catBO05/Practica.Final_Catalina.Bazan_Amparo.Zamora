@@ -12,16 +12,6 @@
 
 @layer components {
 
-    /* Líneas del título: el texto sube "desde dentro" */
-    .linea {
-        display: block;
-        overflow: clip;
-        padding-bottom: 0.08em;
-    }
-    .linea-texto {
-        display: inline-block;
-    }
-
     .persiana {
         display: none;
     }
@@ -65,3 +55,6 @@
         background: #4a443b;
     }
 }
+
+.js #animatronicos .grupos { display: grid; }
+.js #animatronicos .grupo  { grid-area: 1 / 1; align-self: center; }
