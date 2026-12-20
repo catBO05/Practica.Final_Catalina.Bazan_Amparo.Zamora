@@ -1,5 +1,3 @@
-Index
- · HTML
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -17,13 +15,13 @@ Index
    <!-- CSS - LENIS -->
    <link rel="icon" href="MEDIA/IMG/logofreddycirculosvg.svg" type="svg">
    <link rel="stylesheet" href="CSS/styles.css"/>
-   <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.min.css" />
+   <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.min.css"/>
  
    <!-- TAILWIND -->
    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
    <style type="text/tailwindcss">
       @theme static {
-         --color-fondo: #1A1A1A;
+         --color-fondo: #0c0c0d;
          --color-detalles: #ff0176;
          --color-highlight: #ffbc0f;
          --color-botones: #9201f6;
@@ -46,22 +44,41 @@ Index
 </head>
  
 <body class="overflow-x-clip bg-fondo font-texto text-texto antialiased">
+
+   <!-- ESTRELLAS -->
+   <div id="estrellas" aria-hidden="true"></div>
  
-   <header class="fixed inset-x-0 top-0 z-30 border-b border-texto/15 bg-fondo/40 text-texto backdrop-blur">
-      <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4">
-      <a href="#inicio" class="font-titulos text-2xl leading-tight md:text-3xl"> FnaF <span class="text-detalles">Files</span></a>
-         <nav aria-label="Principal">
-            <ul class="hidden gap-8 font-texto text-base font-medium md:flex">
+   <header class="sticky inset-x-0 top-0 z-30 border-b border-texto/15 bg-fondo/40 text-texto backdrop-blur">
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-3 md:py-4">
+         <a href="#inicio" class="font-titulos text-2xl leading-tight md:text-3xl">FnaF <span class="text-detalles">Files</span></a>
+
+         <!-- HAMBURGUESA -->
+         <button id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-movil" aria-label="Abrir menú"
+         class="group relative size-10 md:hidden">
+            <span class="absolute left-2 top-[12px] h-0.5 w-6 bg-texto transition-all duration-300 group-aria-expanded:translate-y-[7px] group-aria-expanded:rotate-45"></span>
+            <span class="absolute left-2 top-[19px] h-0.5 w-6 bg-texto transition-opacity duration-300 group-aria-expanded:opacity-0"></span>
+            <span class="absolute left-2 top-[26px] h-0.5 w-6 bg-texto transition-all duration-300 group-aria-expanded:-translate-y-[7px] group-aria-expanded:-rotate-45"></span>
+         </button>
+
+         <nav aria-label="Principal" class="hidden md:block">
+            <ul class="flex gap-8 font-texto text-base font-medium">
                <li><a href="#juegos" class="transition-colors hover:text-detalles">Juegos</a></li>
                <li><a href="#historia" class="transition-colors hover:text-detalles">Historia</a></li>
-               <li><a href="#" class="transition-colors hover:text-detalles">Personajes</a></li>
             </ul>
          </nav>
       </div>
+
+      <!-- MOVIL -->
+      <nav id="menu-movil" aria-label="Principal móvil" class="hidden border-t border-texto/15 bg-fondo/90 md:hidden">
+         <ul class="flex flex-col px-5 py-4 font-titulos text-3xl">
+            <li><a href="#juegos" class="block py-3 transition-colors hover:text-detalles">Juegos</a></li>
+            <li><a href="#historia" class="block py-3 transition-colors hover:text-detalles">Historia</a></li>
+         </ul>
+      </nav>
    </header>
  
+
    <!-- PUERTA DE SEGURIDAD -->
- 
    <section id="inicio" class="portada relative h-[100svh] overflow-clip bg-fondo">
       <div id="freddy-3d" class="portada-foto pointer-events-none absolute inset-0 h-full w-full bg-fondo"></div>
       <div class="absolute inset-0 bg-fondo/25"></div>
@@ -125,100 +142,108 @@ Index
       </div>
    </section>
 
-   <!-- CARDS -->
 
-   <div class="flex min-h-screen w-full flex-col items-center justify-center gap-6 bg-fondo/50 px-4" id="juegos">
-      <h2 class="w-full max-w-6xl font-titulos text-7xl text-texto">Juegos</h2>
-      <div class="flex h-100 w-full max-w-6xl flex-nowrap justify-center overflow-x-auto">
-         <div class="flex h-full flex-nowrap justify-start">
-            <input type="radio" name="slide" id="c1" class="peer hidden" checked>
-            <label for="c1" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf1.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
-            <div class="flex flex-nowrap">
-               <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">1</div>
-                  <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
-                     <h4 class="font-titulos text-xl uppercase text-texto">Five Nights at Freddy's</h4>
-                     <p class="pt-1.25 text-texto/70">(2014) — El original juego de terror y supervivencia de apuntar y hacer clic.</p>
+   <!-- CARDS -->
+   <div class="flex min-h-screen w-full flex-col items-center justify-center gap-6 bg-fondo/50 px-4 py-16 md:py-0" id="juegos">
+      <h2 class="w-full max-w-6xl font-titulos text-5xl text-texto md:text-7xl">Juegos</h2>
+      <div class="flex w-full max-w-md flex-col gap-3 md:h-100 md:max-w-8xl md:flex-row md:flex-nowrap md:justify-start md:gap-0 md:overflow-x-auto xl:justify-center">
+
+         <div class="flex w-full md:h-full md:w-auto">
+      <input type="radio" name="slide" id="c1" class="peer hidden" checked>
+      <label for="c1" class="relative flex h-16 w-full cursor-pointer items-start overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf1.webp)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:h-72 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100 peer-checked:[&_.detalle]:opacity-100 md:mx-2.5 md:h-full md:w-20 md:shrink-0 md:items-end md:peer-checked:h-full md:peer-checked:w-150">
+         <span class="pointer-events-none absolute inset-0 bg-linear-to-b from-black/70 to-black/20 md:hidden"></span>
+         <div class="relative flex w-full flex-nowrap p-3 md:w-auto md:p-0">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-botones font-titulos text-lg md:m-3.75 md:h-auto md:w-12.5 md:text-2xl">1</div>
+               <div class="description ml-3 mt-2 flex min-w-0 flex-1 flex-col justify-center overflow-hidden md:ml-0 md:mt-0 md:h-20 md:w-130 md:flex-none md:translate-y-7.5 md:opacity-0 md:transition-all md:duration-300 md:ease-in-out">
+                  <h4 class="font-titulos text-lg uppercase text-texto md:text-xl">Five Nights at Freddy's</h4>
+                  <p class="detalle pt-2 text-sm text-texto/80 opacity-0 transition-opacity duration-300 md:pt-1.25 md:text-base md:text-texto/70 md:opacity-100">(2014) — El original juego de terror y supervivencia de apuntar y hacer clic.</p>
+               </div>
+            </div>
+         </label>
+         </div>
+
+         <div class="flex w-full md:h-full md:w-auto">
+         <input type="radio" name="slide" id="c1" class="peer hidden" checked>
+         <label for="c1" class="relative flex h-16 w-full cursor-pointer items-start overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf1.webp)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:h-72 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100 peer-checked:[&_.detalle]:opacity-100 md:mx-2.5 md:h-full md:w-20 md:shrink-0 md:items-end md:peer-checked:h-full md:peer-checked:w-150">
+            <span class="pointer-events-none absolute inset-0 bg-linear-to-b from-black/70 to-black/20 md:hidden"></span>
+            <div class="relative flex w-full flex-nowrap p-3 md:w-auto md:p-0">
+               <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-botones font-titulos text-lg md:m-3.75 md:h-auto md:w-12.5 md:text-2xl">1</div>
+                  <div class="description ml-3 mt-2 flex min-w-0 flex-1 flex-col justify-center overflow-hidden md:ml-0 md:mt-0 md:h-20 md:w-130 md:flex-none md:translate-y-7.5 md:opacity-0 md:transition-all md:duration-300 md:ease-in-out">
+                     <h4 class="font-titulos text-lg uppercase text-texto md:text-xl">Five Nights at Freddy's</h4>
+                     <p class="detalle pt-2 text-sm text-texto/80 opacity-0 transition-opacity duration-300 md:pt-1.25 md:text-base md:text-texto/70 md:opacity-100">(2014) — El original juego de terror y supervivencia de apuntar y hacer clic.</p>
                   </div>
             </div>
-      </label>
-            </div>
-
-         <div class="flex h-full flex-nowrap justify-start">
-            <input type="radio" name="slide" id="c2" class="peer hidden">
-            <label for="c2" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf2.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
-            <div class="flex flex-nowrap">
-               <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">2</div>
-               <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
-                  <h4 class="font-titulos text-xl uppercase text-texto">Five Nights at Freddy's 2</h4>
-                  <p class="pt-1.25 text-texto/70">(2014) — Agrega nuevos animatrónicos, respiraderos y una mecánica de máscara.</p>
-               </div>
-            </div>
-            </label>
+         </label>
          </div>
 
-         <div class="flex h-full flex-nowrap justify-start">
-            <input type="radio" name="slide" id="c3" class="peer hidden">
-            <label for="c3" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf3.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
-            <div class="flex flex-nowrap">
-               <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">3</div>
-               <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
-                  <h4 class="font-titulos text-xl uppercase text-texto">Five Nights at Freddy's 3</h4>
-                  <p class="pt-1.25 text-texto/70">(2015) — Cambia a una atracción de terror con un único animatrónico principal.</p>
-               </div>
+         <div class="flex w-full md:h-full md:w-auto">
+         <input type="radio" name="slide" id="c1" class="peer hidden" checked>
+         <label for="c1" class="relative flex h-16 w-full cursor-pointer items-start overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf1.webp)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:h-72 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100 peer-checked:[&_.detalle]:opacity-100 md:mx-2.5 md:h-full md:w-20 md:shrink-0 md:items-end md:peer-checked:h-full md:peer-checked:w-150">
+            <span class="pointer-events-none absolute inset-0 bg-linear-to-b from-black/70 to-black/20 md:hidden"></span>
+            <div class="relative flex w-full flex-nowrap p-3 md:w-auto md:p-0">
+               <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-botones font-titulos text-lg md:m-3.75 md:h-auto md:w-12.5 md:text-2xl">1</div>
+                  <div class="description ml-3 mt-2 flex min-w-0 flex-1 flex-col justify-center overflow-hidden md:ml-0 md:mt-0 md:h-20 md:w-130 md:flex-none md:translate-y-7.5 md:opacity-0 md:transition-all md:duration-300 md:ease-in-out">
+                     <h4 class="font-titulos text-lg uppercase text-texto md:text-xl">Five Nights at Freddy's</h4>
+                     <p class="detalle pt-2 text-sm text-texto/80 opacity-0 transition-opacity duration-300 md:pt-1.25 md:text-base md:text-texto/70 md:opacity-100">(2014) — El original juego de terror y supervivencia de apuntar y hacer clic.</p>
+                  </div>
             </div>
-            </label>
+         </label>
          </div>
 
-         <div class="flex h-full flex-nowrap justify-start">
-            <input type="radio" name="slide" id="c4" class="peer hidden">
-            <label for="c4" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf4.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
-            <div class="flex flex-nowrap">
-               <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">4</div>
-               <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
-                  <h4 class="font-titulos text-xl uppercase text-texto">Five Nights at Freddy's 4</h4>
-                  <p class="pt-1.25 text-texto/70">(2015) — Mueve la acción a un dormitorio, dependiendo en gran medida del audio.</p>
-               </div>
+         <div class="flex w-full md:h-full md:w-auto">
+         <input type="radio" name="slide" id="c1" class="peer hidden" checked>
+         <label for="c1" class="relative flex h-16 w-full cursor-pointer items-start overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf1.webp)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:h-72 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100 peer-checked:[&_.detalle]:opacity-100 md:mx-2.5 md:h-full md:w-20 md:shrink-0 md:items-end md:peer-checked:h-full md:peer-checked:w-150">
+            <span class="pointer-events-none absolute inset-0 bg-linear-to-b from-black/70 to-black/20 md:hidden"></span>
+            <div class="relative flex w-full flex-nowrap p-3 md:w-auto md:p-0">
+               <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-botones font-titulos text-lg md:m-3.75 md:h-auto md:w-12.5 md:text-2xl">1</div>
+                  <div class="description ml-3 mt-2 flex min-w-0 flex-1 flex-col justify-center overflow-hidden md:ml-0 md:mt-0 md:h-20 md:w-130 md:flex-none md:translate-y-7.5 md:opacity-0 md:transition-all md:duration-300 md:ease-in-out">
+                     <h4 class="font-titulos text-lg uppercase text-texto md:text-xl">Five Nights at Freddy's</h4>
+                     <p class="detalle pt-2 text-sm text-texto/80 opacity-0 transition-opacity duration-300 md:pt-1.25 md:text-base md:text-texto/70 md:opacity-100">(2014) — El original juego de terror y supervivencia de apuntar y hacer clic.</p>
+                  </div>
             </div>
-            </label>
+         </label>
          </div>
 
-         <div class="flex h-full flex-nowrap justify-start">
-            <input type="radio" name="slide" id="c5" class="peer hidden">
-            <label for="c5" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnafsl.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
-            <div class="flex flex-nowrap">
-               <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">SL</div>
-               <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
-                  <h4 class="font-titulos text-xl uppercase text-texto">Sister Location</h4>
-                  <p class="pt-1.25 text-texto/70">(2016) — Introduce salas con tareas y animatronics accionados por voz</p>
-               </div>
+         <div class="flex w-full md:h-full md:w-auto">
+         <input type="radio" name="slide" id="c1" class="peer hidden" checked>
+         <label for="c1" class="relative flex h-16 w-full cursor-pointer items-start overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf1.webp)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:h-72 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100 peer-checked:[&_.detalle]:opacity-100 md:mx-2.5 md:h-full md:w-20 md:shrink-0 md:items-end md:peer-checked:h-full md:peer-checked:w-150">
+            <span class="pointer-events-none absolute inset-0 bg-linear-to-b from-black/70 to-black/20 md:hidden"></span>
+            <div class="relative flex w-full flex-nowrap p-3 md:w-auto md:p-0">
+               <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-botones font-titulos text-lg md:m-3.75 md:h-auto md:w-12.5 md:text-2xl">1</div>
+                  <div class="description ml-3 mt-2 flex min-w-0 flex-1 flex-col justify-center overflow-hidden md:ml-0 md:mt-0 md:h-20 md:w-130 md:flex-none md:translate-y-7.5 md:opacity-0 md:transition-all md:duration-300 md:ease-in-out">
+                     <h4 class="font-titulos text-lg uppercase text-texto md:text-xl">Five Nights at Freddy's</h4>
+                     <p class="detalle pt-2 text-sm text-texto/80 opacity-0 transition-opacity duration-300 md:pt-1.25 md:text-base md:text-texto/70 md:opacity-100">(2014) — El original juego de terror y supervivencia de apuntar y hacer clic.</p>
+                  </div>
             </div>
-            </label>
+         </label>
          </div>
 
-         <div class="flex h-full flex-nowrap justify-start">
-            <input type="radio" name="slide" id="c6" class="peer hidden">
-            <label for="c6" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/PizzeriaSimulator.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
-            <div class="flex flex-nowrap">
-               <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">PS</div>
-               <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
-                  <h4 class="font-titulos text-xl uppercase text-texto">Pizzeria Simulator</h4>
-                  <p class="pt-1.25 text-texto/70">(2017) — Simulador de creación de pizzerias</p>
-               </div>
+         <div class="flex w-full md:h-full md:w-auto">
+         <input type="radio" name="slide" id="c1" class="peer hidden" checked>
+         <label for="c1" class="relative flex h-16 w-full cursor-pointer items-start overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf1.webp)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:h-72 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100 peer-checked:[&_.detalle]:opacity-100 md:mx-2.5 md:h-full md:w-20 md:shrink-0 md:items-end md:peer-checked:h-full md:peer-checked:w-150">
+            <span class="pointer-events-none absolute inset-0 bg-linear-to-b from-black/70 to-black/20 md:hidden"></span>
+            <div class="relative flex w-full flex-nowrap p-3 md:w-auto md:p-0">
+               <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-botones font-titulos text-lg md:m-3.75 md:h-auto md:w-12.5 md:text-2xl">1</div>
+                  <div class="description ml-3 mt-2 flex min-w-0 flex-1 flex-col justify-center overflow-hidden md:ml-0 md:mt-0 md:h-20 md:w-130 md:flex-none md:translate-y-7.5 md:opacity-0 md:transition-all md:duration-300 md:ease-in-out">
+                     <h4 class="font-titulos text-lg uppercase text-texto md:text-xl">Five Nights at Freddy's</h4>
+                     <p class="detalle pt-2 text-sm text-texto/80 opacity-0 transition-opacity duration-300 md:pt-1.25 md:text-base md:text-texto/70 md:opacity-100">(2014) — El original juego de terror y supervivencia de apuntar y hacer clic.</p>
+                  </div>
             </div>
-            </label>
+         </label>
          </div>
 
-         <div class="flex h-full flex-nowrap justify-start">
-            <input type="radio" name="slide" id="c7" class="peer hidden">
-            <label for="c7" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/UCN.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
-            <div class="flex flex-nowrap">
-               <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">UCN</div>
-               <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
-                  <h4 class="font-titulos text-xl uppercase text-texto">Ultimate Custom Night</h4>
-                  <p class="pt-1.25 text-texto/70">(2018) — Representación del purgatorio de William Afton</p>
-               </div>
+         <div class="flex w-full md:h-full md:w-auto">
+         <input type="radio" name="slide" id="c1" class="peer hidden" checked>
+         <label for="c1" class="relative flex h-16 w-full cursor-pointer items-start overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf1.webp)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:h-72 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100 peer-checked:[&_.detalle]:opacity-100 md:mx-2.5 md:h-full md:w-20 md:shrink-0 md:items-end md:peer-checked:h-full md:peer-checked:w-150">
+            <span class="pointer-events-none absolute inset-0 bg-linear-to-b from-black/70 to-black/20 md:hidden"></span>
+            <div class="relative flex w-full flex-nowrap p-3 md:w-auto md:p-0">
+               <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-botones font-titulos text-lg md:m-3.75 md:h-auto md:w-12.5 md:text-2xl">1</div>
+                  <div class="description ml-3 mt-2 flex min-w-0 flex-1 flex-col justify-center overflow-hidden md:ml-0 md:mt-0 md:h-20 md:w-130 md:flex-none md:translate-y-7.5 md:opacity-0 md:transition-all md:duration-300 md:ease-in-out">
+                     <h4 class="font-titulos text-lg uppercase text-texto md:text-xl">Five Nights at Freddy's</h4>
+                     <p class="detalle pt-2 text-sm text-texto/80 opacity-0 transition-opacity duration-300 md:pt-1.25 md:text-base md:text-texto/70 md:opacity-100">(2014) — El original juego de terror y supervivencia de apuntar y hacer clic.</p>
+                  </div>
             </div>
-            </label>
+         </label>
          </div>
 
       </div>
@@ -226,8 +251,7 @@ Index
  
 
    <!-- TIMELINE -->
-
-   <section class="cronologia relative h-screen overflow-hidden bg-fondo" id="historia">
+   <section class="cronologia relative h-screen overflow-hidden" id="historia">
 
       <h2 class="absolute left-5 top-24 z-10 font-titulos text-5xl md:left-[10vw]">Historia Videojuegos</h2>
 
@@ -251,7 +275,7 @@ Index
             <div class="hito-texto absolute left-0 top-[60%] mt-10">
                <p class="font-titulos text-xl text-botones">1983</p>
                <h3 class="font-titulos text-3xl">La Mordida del 83</h3>
-               <p class="mt-2 text-texto/70">En Fredbear's Family Diner, el hijo menor de William sufre el acoso de su hermano mayor, Michael Afton. En su cumpleaños, Michael y sus amigos lo meten en la boca de Fredbear, cuya mandíbula se cierra y destroza el cráneo. El niño queda en coma, dando acontecimiento a las alucinaciones conocidas como "Nightmare" en el FnaF4. El niño muere poco después en el hospital, un evento que desata la locura de William.</p>
+               <p class="mt-2 text-texto/70">En Fredbear's Family Diner, el hijo menor de William sufre el acoso de su hermano mayor, Michael Afton. En su cumpleaños, Michael y sus amigos lo meten en la boca de Fredbear, cuya mandíbula se cierra y destroza el cráneo. El niño queda en coma, tiene alucinaciones conocidas como "Nightmare". El niño muere poco después en el hospital, un evento que desata la locura de William.</p>
             </div>
          </article>
 
@@ -301,7 +325,7 @@ Index
             <div class="hito-texto absolute left-0 top-[60%] mt-10">
                <p class="font-titulos text-xl text-botones">Media/finales de los 80</p>
                <h3 class="font-titulos text-3xl">Posesion de Michael</h3>
-               <p class="mt-2 text-texto/70">El cadáver se vuelve tan inestable y llamativo que a Ennard ya no le sirve. Al final Michael vomita toda la masa de cables y ojos metálicos de Ennard a las cloacas. Michael cae muerto al suelo... pero solo por un segundo. Entonces se escucha la voz de Baby repitiendo: "No morirás, no morirás". Gracias al Remanente que el Scooper le inyectó cuando lo destripó, su alma queda anclada a su propio cuerpo podrido y se levanta de nuevo como un muerto viviente.</p>
+               <p class="mt-2 text-texto/70">El cadáver se vuelve tan inestable que a Ennard ya no le sirve. Al final Michael vomita toda la masa de cables de Ennard. Michael cae muerto al suelo por un segundo. Entonces se escucha la voz de Baby repitiendo: "No morirás, no morirás". Gracias al Remanente que el Scooper le inyectó cuando lo destripó, su alma queda anclada a su propio cuerpo y se levanta de nuevo como un muerto viviente.</p>
             </div>
          </article>
 
@@ -341,7 +365,7 @@ Index
             <div class="hito-texto absolute left-0 top-[60%] mt-10">
                <p class="font-titulos text-xl text-botones">2023</p>
                <h3 class="font-titulos text-3xl">Fazbear's Fright</h3>
-               <p class="mt-2 text-texto/70">Treinta años después del cierre de la pizzería, abre la atracción de terror Fazbear's Fright. Sus encargados encuentran a Springtrap, osea William Afton dentro del traje de Spring Bonnie luego de morir dentro y que su alma quedase atrapada y lo llevan al lugar. Michael Afton trabaja como guardia de seguridad. Al final de la semana, el local arde en llamas y queda destruido, pero Springtrap sobrevive al incendio.</p>
+               <p class="mt-2 text-texto/70">Treinta años después del cierre de la pizzería, abre la atracción de terror Fazbear's Fright. Sus encargados encuentran a Springtrap, osea William Afton dentro del traje de Spring Bonnie luego de que su alma quedase atrapada. Michael Afton trabaja como guardia de seguridad allí. Al final de la semana, el local se incendia, pero Springtrap sobrevive al incendio.</p>
             </div>
          </article>
 
@@ -351,7 +375,7 @@ Index
             <div class="hito-texto absolute left-0 top-[60%] mt-10">
                <p class="font-titulos text-xl text-botones">2023+</p>
                <h3 class="font-titulos text-3xl">El gran incendio final</h3>
-               <p class="mt-2 text-texto/70">Henry Emily regresa tras décadas de silencio para terminar con todo. Contrata a Michael para gestionar una pizzería falsa que sirve como trampa laberíntica. Allí atraen a todos los animatrónicos poseídos restantes: Scraptrap (William), Scrap Baby (Elizabeth), Molten Freddy (Ennard) y Lefty (que contiene a Puppet/Charlie). Henry sella el edificio y le prende fuego, liberando finalmente a todas las almas y poniendo fin a la era clásica de Afton.</p>
+               <p class="mt-2 text-texto/70">Henry Emily regresa para terminar con todo. Contrata a Michael para gestionar una pizzería falsa que sirve como trampa laberíntica. Allí atraen a todos los animatrónicos poseídos restantes: Scraptrap (William), Scrap Baby (Elizabeth), Molten Freddy (Ennard) y Lefty (que contiene a Puppet/Charlie). Henry edificio y le prende fuego al edificio, liberando finalmente a todas las almas.</p>
             </div>
          </article>
 
@@ -369,22 +393,40 @@ Index
 
 
    <!-- I ALWAYS COME BACK -->
-  <section class="final relative flex min-h-screen items-center justify-center overflow-hidden bg-black px-5">
+   <section class="final relative flex min-h-screen flex-col items-center justify-center gap-8 overflow-hidden bg-black px-5">
 
-      <div class="flex items-center gap-6 md:gap-16">
-         <div class="ojo size-36 overflow-hidden rounded-full bg-black shadow-[0_0_60px_rgba(0,0,0,0.9)] sm:size-52 md:size-80">
-            <img src="MEDIA/IMG/ojo.webp" alt="" class="ojo-img h-full w-full object-cover">
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-64 bg-linear-to-b from-fondo to-black"></div>
+
+      
+      <div class="relative z-10 my-40 flex items-center gap-6 md:gap-16">
+         <div class="ojo size-16 overflow-hidden rounded-full sm:size-32 md:size-20">
+            <img src="MEDIA/IMG/OjosSpringtrap.webp" alt="" class="ojo-img h-full w-full object-cover">
          </div>
-         <div class="ojo size-36 overflow-hidden rounded-full bg-black shadow-[0_0_60px_rgba(0,0,0,0.9)] sm:size-52 md:size-80">
-            <img src="MEDIA/IMG/ojo.webp" alt="" class="ojo-img h-full w-full object-cover">
+         <div class="ojo size-16 overflow-hidden rounded-full sm:size-32 md:size-20">
+            <img src="MEDIA/IMG/OjosSpringtrap.webp" alt="" class="ojo-img h-full w-full object-cover">
          </div>
       </div>
-
-      <h2 class="final-frase pointer-events-none absolute inset-x-0 z-10 px-5 text-center font-titulos text-5xl text-texto drop-shadow-[0_0_25px_rgba(0,0,0,0.95)] md:text-6xl">
-         I always come back
+      
+      <h2 class="final-frase relative z-10 text-center font-textos text-3xl text-texto md:text-2xl">
+      I always come back
       </h2>
-
+      <a href="#inicio" class="final-boton relative z-10 rounded-full bg-transparent border-2 border-botones px-14 py-3 font-titulos text-2xl text-texto transition-colors hover:bg-botones hover:text-black md:px-10 md:py-2 md:text-xl">
+      Volver al inicio
+      </a>
    </section>
+
+   <footer class="border-t border-texto/15 bg-black px-5 py-60">
+      <div class="mx-auto flex max-w-6xl flex-col items-center gap-2 text-center text-sm text-texto/60 md:text-base">
+         <p class="font-titulos text-2xl text-texto md:text-5xl">
+         Five Nights at Freddy's <span class="text-detalles">- Página web de fans</span></p>
+         <p>Proyecto académico - UDIT 2026/2027</p>
+         <a href="https://sketchfab.com/3d-models/freddy-fazbear-ba9d51bcfdb94ca7a0f0fc6b96a9baac" target="Sketchfab" class= "text-texto">
+            Modelo 3D: Freddy Fazbear - fnaf fan (Sketchfab)
+         </a>
+         <p>Licencia Creative Commons Attribution (CC BY)</p>
+         <p class="mt-2 text-xs uppercase tracking-[0.2em] text-detalles md:text-sm">Proyecto no oficial de la franquicia</p>
+      </div>
+   </footer>
 
    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>

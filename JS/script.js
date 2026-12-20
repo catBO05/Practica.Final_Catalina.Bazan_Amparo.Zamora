@@ -1,3 +1,32 @@
+// MENÚ MÓVIL
+
+function iniciarMenu() {
+    const boton = document.getElementById('menu-btn');
+    const menu = document.getElementById('menu-movil');
+    if (!boton || !menu) return;
+
+    function abrir(si) {
+        boton.setAttribute('aria-expanded', String(si));
+        boton.setAttribute('aria-label', si ? 'Cerrar menú' : 'Abrir menú');
+        menu.classList.toggle('hidden', !si);
+    }
+
+    boton.addEventListener('click', function () {
+        abrir(boton.getAttribute('aria-expanded') !== 'true');
+    });
+    menu.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () { abrir(false); });
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') abrir(false);
+    });
+    window.matchMedia('(min-width: 768px)').addEventListener('change', function (e) {
+        if (e.matches) abrir(false);
+    });
+}
+iniciarMenu();
+
+
 // REDUCIR MOVIMIENTO
 
 const verMarcadores = window.location.search.includes('marcadores');
@@ -128,7 +157,8 @@ function animarOjos() {
         }
     })
         .from(ojos, { autoAlpha: 0, scale: 0.8, duration: 1, stagger: 0.15 })
-        .from('.final-frase', { autoAlpha: 0, y: 30, duration: 0.8 }, '-=0.4');
+        .from('.final-frase', { autoAlpha: 0, y: 30, duration: 0.8 }, '-=0.4')
+        .from('.final-boton', { autoAlpha: 0, y: 20, duration: 0.6 }, '-=0.3');
 
     function mirar() {
         if (siguienteMirada) siguienteMirada.kill();
@@ -156,4 +186,67 @@ function animarOjos() {
         onLeave: dejarDeMirar,
         onLeaveBack: dejarDeMirar
     });
+}
+
+
+// ESTRELLAS ACTUALIZADAS
+
+function iniciarEstrellas() {
+    const contenedor = document.getElementById('estrellas');
+    if (!contenedor) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const COLORES = ['#ff0176', '#ffbc0f', '#9201f6'];
+
+    function cantidadSegunPantalla() {
+        return Math.min(180, Math.floor((innerWidth * innerHeight) / 9000));
+    }
+
+    function crearEstrella() {
+        const el = document.createElement('span');
+        el.className = 'estrella';
+        if (Math.random() < 0.35) el.classList.add('estrella--flotante');
+
+        const tam = 1 + Math.random() * 2;
+        const color = COLORES[Math.floor(Math.random() * COLORES.length)];
+
+        el.style.setProperty('--color-estrella', color);
+        el.style.setProperty('--dur', (1.6 + Math.random() * 3.2) + 's');
+        el.style.setProperty('--delay', (-Math.random() * 5) + 's');
+        el.style.setProperty('--max-op', (0.4 + Math.random() * 0.6).toFixed(2));
+
+        el.style.left = (Math.random() * 100) + '%';
+        el.style.top  = (Math.random() * 100) + '%';
+        el.style.width  = tam + 'px';
+        el.style.height = tam + 'px';
+
+        if (el.classList.contains('estrella--flotante')) {
+            el.style.setProperty('--dx', ((Math.random() - 0.5) * 14).toFixed(1) + 'px');
+            el.style.setProperty('--dy', ((Math.random() - 0.5) * 14).toFixed(1) + 'px');
+        }
+
+        return el;
+    }
+
+    function poblar() {
+        contenedor.innerHTML = '';
+        const n = cantidadSegunPantalla();
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < n; i++) frag.appendChild(crearEstrella());
+        contenedor.appendChild(frag);
+    }
+
+    poblar();
+
+    let t;
+    window.addEventListener('resize', () => {
+        clearTimeout(t);
+        t = setTimeout(poblar, 250);
+    });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', iniciarEstrellas);
+} else {
+    iniciarEstrellas();
 }

@@ -58,3 +58,58 @@
 
 .js #animatronicos .grupos { display: grid; }
 .js #animatronicos .grupo  { grid-area: 1 / 1; align-self: center; }
+
+
+/* ESTRELLAS */
+
+
+#estrellas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0.85;
+}
+
+.estrella {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--color-estrella, #fff);
+    box-shadow:
+        0 0 6px 2px var(--color-estrella, #fff),
+        0 0 14px 4px color-mix(in srgb, var(--color-estrella, #fff) 40%, transparent);
+    opacity: 0;
+    animation: parpadear var(--dur) ease-in-out infinite;
+    animation-delay: var(--delay);
+    will-change: opacity, transform;
+}
+
+@keyframes parpadear {
+    0%,
+    100% {
+        opacity: 0.15;
+        transform: scale(0.7);
+    }
+    50% {
+        opacity: var(--max-op, 1);
+        transform: scale(1.15);
+    }
+}
+
+@keyframes flotar {
+    0%   { transform: translate(0, 0) scale(0.7); }
+    50%  { transform: translate(var(--dx, 8px), var(--dy, -8px)) scale(1.15); }
+    100% { transform: translate(0, 0) scale(0.7); }
+}
+
+.estrella--flotante {
+    animation-name: flotar;
+}
+
+body > section,
+body > div,
+body > footer {
+    position: relative;
+    z-index: 1;
+}
