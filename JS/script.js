@@ -34,23 +34,22 @@ const reducirMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').
 
 gsap.registerPlugin(ScrollTrigger);
 
-const lenis = new Lenis({ anchors: true });   // sin autoRaf: lo mueve el reloj de GSAP
-
-lenis.on('scroll', ScrollTrigger.update);     // cada vez que Lenis mueve la página, ScrollTrigger se entera
-gsap.ticker.add(function (tiempo) {
-    lenis.raf(tiempo * 1000);                 // GSAP cuenta en segundos y Lenis en milisegundos
-});
-gsap.ticker.lagSmoothing(0);
-
-
 if (reducirMovimiento) {
+  
     document.documentElement.classList.remove('js');
 } else {
+    const lenis = new Lenis({ anchors: true });
+
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (tiempo) {
+        lenis.raf(tiempo * 1000);
+    });
+    gsap.ticker.lagSmoothing(0);
+
     animarPagina();
     animarCronologia();
     animarOjos();
 }
-
 
 function animarPagina() {
 

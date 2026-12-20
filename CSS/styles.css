@@ -113,3 +113,22 @@ body > footer {
     position: relative;
     z-index: 1;
 }
+
+html:not(.js) .grupo-nombres { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .estrella,
+    .estrella--flotante {
+        animation: none;
+        opacity: var(--max-op, 0.6);
+    }
+    
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
