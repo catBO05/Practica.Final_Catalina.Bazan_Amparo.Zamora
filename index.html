@@ -20,13 +20,15 @@
    <!-- TAILWIND -->
    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
    <style type="text/tailwindcss">
+      @custom-variant desk (@media (min-width: 48rem) and (prefers-reduced-motion: no-preference));
+
       @theme static {
          --color-fondo: #0c0c0d;
          --color-detalles: #ff0176;
          --color-highlight: #ffbc0f;
          --color-botones: #9201f6;
          --color-texto: #FFF9F2;
- 
+
          --font-titulos: 'Jersey 10', sans-serif;
          --font-texto: 'EB Garamond', serif;
       }
@@ -80,73 +82,73 @@
 
    <!-- PUERTA DE SEGURIDAD -->
    <section id="inicio" class="portada relative h-[100svh] overflow-clip bg-fondo">
-      <div id="freddy-3d" class="portada-foto pointer-events-none absolute inset-0 h-full w-full bg-fondo"></div>
-      <div class="absolute inset-0 bg-fondo/25"></div>
- 
-      <div class="relative mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-16 text-texto md:pb-24">
-         <p class="portada-sub text-base font-semibold uppercase tracking-[0.3em] text-detalles">Scott Cawthon</p>
-         <p class="portada-sub mt-6 max-w-md font-texto text-xl">Creador de la franquicia</p>
-      </div>
+   <div id="freddy-3d" class="portada-foto pointer-events-none absolute inset-x-0 top-20 mx-auto size-48 overflow-hidden rounded-full bg-fondo sm:size-72 md:inset-0 md:top-0 md:size-full md:rounded-none"></div>
+   <div class="absolute inset-0 bg-fondo/25"></div>
 
-      <div class="pointer-events-none absolute inset-0 mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-16 text-texto md:pb-24">
-         <p class="portada-nombre text-base font-semibold uppercase tracking-[0.3em] text-detalles">Originales</p>
-         <p class="portada-nombre mt-6 font-titulos text-4xl md:text-5xl">Freddy</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Bonnie</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Chica</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Foxy</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl text-highlight/30">Golden Freddy</p>
-      </div>
+   <div class="relative mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-12 text-texto md:pb-24">
+      <p class="portada-sub text-sm font-semibold uppercase tracking-[0.3em] text-detalles sm:text-base">Scott Cawthon</p>
+      <p class="portada-sub mt-4 max-w-md font-texto text-lg sm:mt-6 sm:text-xl">Creador de la franquicia</p>
+   </div>
 
-      <div class="pointer-events-none absolute inset-0 mx-auto flex h-full max-w-6xl flex-col items-end justify-end px-5 pb-16 text-right text-texto md:pb-24">
-         <p class="portada-nombre -mr-[0.3em] text-base font-semibold uppercase tracking-[0.3em] text-detalles">Toys</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl text-botones/50">Puppet</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Toy Freddy</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Toy Bonnie</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Toy Chica</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Toy Foxy</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Ballon Boy</p>
-      </div>
+   <div class="grupo-nombres pointer-events-none absolute inset-0 mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-12 text-texto md:pb-24">
+      <p class="portada-nombre text-sm font-semibold uppercase tracking-[0.3em] text-detalles sm:text-base">Originales</p>
+      <p class="portada-nombre mt-4 font-titulos text-2xl sm:mt-6 sm:text-4xl md:text-5xl">Freddy</p>
+      <p class="portada-nombre font-titulos text-2xl sm:text-4xl md:text-5xl">Bonnie</p>
+      <p class="portada-nombre font-titulos text-2xl sm:text-4xl md:text-5xl">Chica</p>
+      <p class="portada-nombre font-titulos text-2xl sm:text-4xl md:text-5xl">Foxy</p>
+      <p class="portada-nombre font-titulos text-2xl text-highlight/30 sm:text-4xl md:text-5xl">Golden Freddy</p>
+   </div>
 
-      <div class="pointer-events-none absolute inset-0 mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-16 text-texto md:pb-24">
-         <p class="portada-nombre text-base font-semibold uppercase tracking-[0.3em] text-detalles">Phantom</p>
-         <p class="portada-nombre mt-6 font-titulos text-4xl md:text-5xl">Phantom Mangle</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Phantom Puppet</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Phantom Chica</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Phantom Foxy</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Phantom Ballon Boy</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl text-highlight/30">Springtrap</p>
-      </div>
+   <div class="grupo-nombres pointer-events-none absolute inset-0 mx-auto flex h-full max-w-6xl flex-col items-end justify-end px-5 pb-12 text-right text-texto md:pb-24">
+      <p class="portada-nombre -mr-[0.3em] text-sm font-semibold uppercase tracking-[0.3em] text-detalles sm:text-base">Toys</p>
+      <p class="portada-nombre mt-4 font-titulos text-2xl text-botones/50 sm:mt-6 sm:text-4xl md:text-5xl">Puppet</p>
+      <p class="portada-nombre font-titulos text-2xl sm:text-4xl md:text-5xl">Toy Freddy</p>
+      <p class="portada-nombre font-titulos text-2xl sm:text-4xl md:text-5xl">Toy Bonnie</p>
+      <p class="portada-nombre font-titulos text-2xl sm:text-4xl md:text-5xl">Toy Chica</p>
+      <p class="portada-nombre font-titulos text-2xl sm:text-4xl md:text-5xl">Toy Foxy</p>
+      <p class="portada-nombre font-titulos text-2xl sm:text-4xl md:text-5xl">Ballon Boy</p>
+   </div>
 
-      <div class="pointer-events-none absolute inset-0 mx-auto flex h-full max-w-6xl flex-col items-end justify-end px-5 pb-16 text-right text-texto md:pb-24">
-         <p class="portada-nombre -mr-[0.3em] text-base font-semibold uppercase tracking-[0.3em] text-detalles">Nightmare</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl text-detalles/50">Nightmare Cupcake</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Nightmare Freddy</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Nightmare Bonnie</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Nightmare Chica</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Nightmare Foxy</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Plushtrap</p>
-      </div>
+   <div class="grupo-nombres pointer-events-none absolute inset-0 mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-12 text-texto md:pb-24">
+      <p class="portada-nombre text-sm font-semibold uppercase tracking-[0.3em] text-detalles sm:text-base">Phantom</p>
+      <p class="portada-nombre mt-4 font-titulos text-2xl sm:mt-6 sm:text-4xl md:text-5xl">Phantom Mangle</p>
+      <p class="portada-nombre font-titulos text-2xl sm:text-4xl md:text-5xl">Phantom Puppet</p>
+      <p class="portada-nombre font-titulos text-2xl sm:text-4xl md:text-5xl">Phantom Chica</p>
+      <p class="portada-nombre font-titulos text-2xl sm:text-4xl md:text-5xl">Phantom Foxy</p>
+      <p class="portada-nombre font-titulos text-2xl sm:text-4xl md:text-5xl">Phantom Ballon Boy</p>
+      <p class="portada-nombre font-titulos text-2xl text-highlight/30 sm:text-4xl md:text-5xl">Springtrap</p>
+   </div>
 
-      <div class="pointer-events-none absolute inset-0 mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-16 text-texto md:pb-24">
-         <p class="portada-nombre text-base font-semibold uppercase tracking-[0.3em] text-detalles">Funtime</p>
-         <p class="portada-nombre mt-6 font-titulos text-4xl md:text-5xl">Funtime Freddy</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Ballora</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Funtime Foxy</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Circus Baby</p>
-         <p class="portada-nombre font-titulos text-4xl md:text-5xl text-highlight/30">Ennard</p>
-      </div>
- 
-      <div class="persiana" aria-hidden="true">
-         <img src="MEDIA/IMG/persiana gigante.webp" alt="" class="absolute inset-0 h-full w-full object-cover object-bottom">
-         <p class="persiana-aviso">↓ Ábreles la puerta ↓</p>
-      </div>
-   </section>
+   <div class="grupo-nombres pointer-events-none absolute inset-0 mx-auto flex h-full max-w-6xl flex-col items-end justify-end px-5 pb-12 text-right text-texto md:pb-24">
+      <p class="portada-nombre -mr-[0.3em] text-sm font-semibold uppercase tracking-[0.3em] text-detalles sm:text-base">Nightmare</p>
+      <p class="portada-nombre mt-4 font-titulos text-2xl text-detalles/50 sm:mt-6 sm:text-4xl md:text-5xl">Nightmare Cupcake</p>
+      <p class="portada-nombre font-titulos text-2xl sm:text-4xl md:text-5xl">Nightmare Freddy</p>
+      <p class="portada-nombre font-titulos text-2xl sm:text-4xl md:text-5xl">Nightmare Bonnie</p>
+      <p class="portada-nombre font-titulos text-2xl sm:text-4xl md:text-5xl">Nightmare Chica</p>
+      <p class="portada-nombre font-titulos text-2xl sm:text-4xl md:text-5xl">Nightmare Foxy</p>
+      <p class="portada-nombre font-titulos text-2xl sm:text-4xl md:text-5xl">Plushtrap</p>
+   </div>
+
+   <div class="grupo-nombres pointer-events-none absolute inset-0 mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-12 text-texto md:pb-24">
+      <p class="portada-nombre text-sm font-semibold uppercase tracking-[0.3em] text-detalles sm:text-base">Funtime</p>
+      <p class="portada-nombre mt-4 font-titulos text-2xl sm:mt-6 sm:text-4xl md:text-5xl">Funtime Freddy</p>
+      <p class="portada-nombre font-titulos text-2xl sm:text-4xl md:text-5xl">Ballora</p>
+      <p class="portada-nombre font-titulos text-2xl sm:text-4xl md:text-5xl">Funtime Foxy</p>
+      <p class="portada-nombre font-titulos text-2xl sm:text-4xl md:text-5xl">Circus Baby</p>
+      <p class="portada-nombre font-titulos text-2xl text-highlight/30 sm:text-4xl md:text-5xl">Ennard</p>
+   </div>
+
+   <div class="persiana" aria-hidden="true">
+      <img src="MEDIA/IMG/persiana gigante.webp" alt="" class="absolute inset-0 h-full w-full object-cover object-bottom">
+      <p class="persiana-aviso">↓ Ábreles la puerta ↓</p>
+   </div>
+</section>
 
 
    <!-- CARDS -->
    <div class="flex min-h-screen w-full flex-col items-center justify-center gap-6 bg-fondo/50 px-4 py-16 md:py-0" id="juegos">
       <h2 class="w-full max-w-6xl font-titulos text-5xl text-texto md:text-7xl">Juegos</h2>
-      <div class="flex w-full max-w-md flex-col gap-3 md:h-100 md:max-w-8xl md:flex-row md:flex-nowrap md:justify-start md:gap-0 md:overflow-x-auto xl:justify-center">
+      <div class="flex w-full flex-col gap-3 max-md:max-w-md md:h-100 md:max-w-7xl md:flex-row md:flex-nowrap md:justify-start md:gap-0 md:overflow-x-auto xl:justify-center">
 
          <div class="flex w-full md:h-full md:w-auto">
       <input type="radio" name="slide" id="c1" class="peer hidden" checked>
@@ -251,12 +253,13 @@
  
 
    <!-- TIMELINE -->
-   <section class="cronologia relative px-5 py-20 md:h-svh md:overflow-hidden md:p-0" id="historia">
+   <section class="cronologia relative mx-auto max-w-3xl px-5 py-20 desk:mx-0 desk:h-svh desk:max-w-none desk:overflow-hidden desk:p-0" id="historia">
 
-   <h2 class="mb-4 font-titulos text-4xl md:absolute md:left-[10vw] md:top-24 md:z-10 md:mb-0 md:text-5xl">Historia Videojuegos</h2>
-   <p class="mb-10 max-w-prose text-texto/70 md:hidden">De los primeros trajes de Fredbear's al purgatorio final: la historia de William Afton, en orden.</p>
+   <h2 class="mb-4 font-titulos text-4xl desk:absolute desk:left-[10vw] desk:top-24 desk:z-10 desk:mb-0 desk:text-5xl">Historia Videojuegos</h2>
 
-   <div class="cronologia-track relative flex w-full flex-col gap-12 md:h-full md:w-max md:flex-row md:items-stretch md:gap-[15vw] md:px-[10vw]">
+   <div class="cronologia-track relative flex w-full flex-col gap-12 desk:h-full desk:w-max desk:flex-row desk:items-stretch desk:gap-[15vw] desk:px-[10vw]">
+
+      <div class="cronologia-linea absolute left-[7px] top-0 h-full w-0.5 origin-top bg-botones desk:left-0 desk:top-[60%] desk:h-0.5 desk:w-full desk:origin-left"></div>
 
       <div class="cronologia-linea absolute left-[7px] top-0 h-full w-0.5 origin-top bg-botones md:left-0 md:top-[60%] md:h-0.5 md:w-full md:origin-left"></div>
 
@@ -434,6 +437,11 @@
    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
    <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
    <script src="JS/script.js"></script>
+   <script>
+   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js');
+   }
+   </script>
 
    <script type="module">
    import * as THREE from 'three';
@@ -448,7 +456,8 @@
    const EYE_Z       = 0.45;     // qué tan adelante, como fracción de la profundidad del modelo
    const EYE_SIZE    = 0.008;    // tamaño del punto
    const EYE_RANGE   = 0.012;    // cuánto se mueven dentro de la cuenca
-   const FLICKER = true;
+   const REDUCIR = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+   const FLICKER = !REDUCIR; 
 
    // ---------- ESCENA ----------
    const container = document.getElementById('freddy-3d');
@@ -526,12 +535,13 @@
    // ---------- ANIMACIÓN CON EL SCROLL ----------
    // De mirar hacia abajo a la posición original; al llegar, se encienden los ojos
    function setupScrollAnimation() {
-      if (!window.gsap || !window.ScrollTrigger) {
-         pivot.rotation.x = LOOK_DOWN;
-         eyesVisible = true;
-         return;
-      }
-      gsap.registerPlugin(ScrollTrigger);
+   if (REDUCIR || !window.gsap || !window.ScrollTrigger) {
+      pivot.rotation.x = REDUCIR ? 0 : LOOK_DOWN;   // quieto, con la cabeza ya levantada
+      eyesVisible = true;
+      if (REDUCIR) eyeMat.opacity = 1;              // ojos encendidos sin fundido
+      return;
+   }
+   gsap.registerPlugin(ScrollTrigger);
 
       gsap.fromTo(pivot.rotation,
          { x: LOOK_DOWN },
@@ -628,7 +638,7 @@
       eyeMat.opacity += ((eyesVisible ? 1 : 0) - eyeMat.opacity) * 0.06;
 
       // Movimiento: cada 1-3 s elige una nueva mirada y se desliza hacia ella
-      if (eyesVisible && t > nextEyeMove) {
+      if (eyesVisible && !REDUCIR && t > nextEyeMove) {
          eyeTarget.set(Math.random() * 2 - 1, Math.random() * 2 - 1);
          nextEyeMove = t + 1 + Math.random() * 2;
       }
