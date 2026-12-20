@@ -25,6 +25,7 @@ Index
       @theme static {
          --color-fondo: #1A1A1A;
          --color-detalles: #ff0176;
+         --color-highlight: #ffbc0f;
          --color-botones: #9201f6;
          --color-texto: #FFF9F2;
  
@@ -44,14 +45,14 @@ Index
    </script>
 </head>
  
-<body class="bg-fondo font-texto text-texto antialiased">
+<body class="overflow-x-clip bg-fondo font-texto text-texto antialiased">
  
    <header class="fixed inset-x-0 top-0 z-30 border-b border-texto/15 bg-fondo/40 text-texto backdrop-blur">
       <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-5 py-4">
       <a href="#inicio" class="font-titulos text-2xl leading-tight md:text-3xl"> FnaF <span class="text-detalles">Files</span></a>
          <nav aria-label="Principal">
             <ul class="hidden gap-8 font-texto text-base font-medium md:flex">
-               <li><a href="#" class="transition-colors hover:text-detalles">Cronologia</a></li>
+               <li><a href="#juegos" class="transition-colors hover:text-detalles">Juegos</a></li>
                <li><a href="#" class="transition-colors hover:text-detalles">Historia</a></li>
                <li><a href="#" class="transition-colors hover:text-detalles">Personajes</a></li>
                <li><a href="#" class="transition-colors hover:text-detalles">Libros</a></li>
@@ -63,13 +64,60 @@ Index
    <!-- PUERTA DE SEGURIDAD -->
  
    <section id="inicio" class="portada relative h-[100svh] overflow-clip bg-fondo">
-      <div id="freddy-3d" class="portada-foto pointer-events-none absolute inset-0 h-full w-full bg-black"></div>
+      <div id="freddy-3d" class="portada-foto pointer-events-none absolute inset-0 h-full w-full bg-fondo"></div>
       <div class="absolute inset-0 bg-fondo/25"></div>
  
       <div class="relative mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-16 text-texto md:pb-24">
-         <p class="portada-sub text-base font-semibold uppercase tracking-[0.3em] text-detalles">FNAF</p>
-         <h1 class="portada-titulo mt-4 font-titulos text-7xl leading-[1.02] md:text-9xl"> <span class="linea"><span class="linea-texto">Freddy</span></span> <span class="linea"><span class="linea-texto text-detalles">Fazbear</span></span></h1>
-         <p class="portada-sub mt-6 max-w-md font-texto text-xl">You check behind the doors</p>
+         <p class="portada-sub text-base font-semibold uppercase tracking-[0.3em] text-detalles">Scott Cawthon</p>
+         <p class="portada-sub mt-6 max-w-md font-texto text-xl">Creador de la franquicia</p>
+      </div>
+
+      <div class="pointer-events-none absolute inset-0 mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-16 text-texto md:pb-24">
+         <p class="portada-nombre text-base font-semibold uppercase tracking-[0.3em] text-detalles">Originales</p>
+         <p class="portada-nombre mt-6 font-titulos text-4xl md:text-5xl">Freddy</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Bonnie</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Chica</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Foxy</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl text-highlight/30">Golden Freddy</p>
+      </div>
+
+      <div class="pointer-events-none absolute inset-0 mx-auto flex h-full max-w-6xl flex-col items-end justify-end px-5 pb-16 text-right text-texto md:pb-24">
+         <p class="portada-nombre -mr-[0.3em] text-base font-semibold uppercase tracking-[0.3em] text-detalles">Toys</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl text-botones/50">Puppet</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Toy Freddy</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Toy Bonnie</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Toy Chica</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Toy Foxy</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Ballon Boy</p>
+      </div>
+
+      <div class="pointer-events-none absolute inset-0 mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-16 text-texto md:pb-24">
+         <p class="portada-nombre text-base font-semibold uppercase tracking-[0.3em] text-detalles">Phantom</p>
+         <p class="portada-nombre mt-6 font-titulos text-4xl md:text-5xl">Phantom Mangle</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Phantom Puppet</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Phantom Chica</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Phantom Foxy</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Phantom Ballon Boy</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl text-highlight/30">Springtrap</p>
+      </div>
+
+      <div class="pointer-events-none absolute inset-0 mx-auto flex h-full max-w-6xl flex-col items-end justify-end px-5 pb-16 text-right text-texto md:pb-24">
+         <p class="portada-nombre -mr-[0.3em] text-base font-semibold uppercase tracking-[0.3em] text-detalles">Nightmare</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl text-detalles/50">Nightmare Cupcake</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Nightmare Freddy</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Nightmare Bonnie</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Nightmare Chica</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Nightmare Foxy</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Plushtrap</p>
+      </div>
+
+      <div class="pointer-events-none absolute inset-0 mx-auto flex h-full max-w-6xl flex-col justify-end px-5 pb-16 text-texto md:pb-24">
+         <p class="portada-nombre text-base font-semibold uppercase tracking-[0.3em] text-detalles">Funtime</p>
+         <p class="portada-nombre mt-6 font-titulos text-4xl md:text-5xl">Funtime Freddy</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Ballora</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Funtime Foxy</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl">Circus Baby</p>
+         <p class="portada-nombre font-titulos text-4xl md:text-5xl text-highlight/30">Ennard</p>
       </div>
  
       <div class="persiana" aria-hidden="true">
@@ -77,70 +125,221 @@ Index
          <p class="persiana-aviso">↓ Ábreles la puerta ↓</p>
       </div>
    </section>
- 
-   <div class="flex h-screen w-full items-center justify-center">
-    <div class="flex h-100 flex-nowrap justify-start">
+
+   <!-- CARDS -->
+
+   <div class="flex min-h-screen w-full flex-col items-center justify-center gap-6 bg-fondo/50 px-4" id="juegos">
+      <h2 class="w-full max-w-6xl font-titulos text-7xl text-texto">Juegos</h2>
+      <div class="flex h-100 w-full max-w-6xl flex-nowrap justify-center overflow-x-auto">
+         <div class="flex h-full flex-nowrap justify-start">
       <input type="radio" name="slide" id="c1" class="peer hidden" checked>
-         <label for="c1" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf1.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
-            <div class="flex flex-nowrap">
-               <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">1</div>
-               <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
-               <h4 class="font-titulos text-xl uppercase text-texto">Five Nights at Freddy's</h4>
-               <p class="pt-1.25 text-texto/70">La desaparición de cinco niños</p>
-               </div>
+      <label for="c1" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf1.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
+        <div class="flex flex-nowrap">
+          <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">1</div>
+          <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
+            <h4 class="font-titulos text-xl uppercase text-texto">Five Nights at Freddy's</h4>
+            <p class="pt-1.25 text-texto/70">La desaparición de cinco niños</p>
+          </div>
+        </div>
+      </label>
             </div>
-         </label>
-      </div>
-      <div class="flex h-100 flex-nowrap justify-start">
+
+         <div class="flex h-full flex-nowrap justify-start">
       <input type="radio" name="slide" id="c2" class="peer hidden">
-         <label for="c2" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf2.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
-            <div class="flex flex-nowrap">
-               <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">2</div>
-               <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
-               <h4 class="font-titulos text-xl uppercase text-texto">Five Nights at Freddy's 2</h4>
-               <p class="pt-1.25 text-texto/70">La mordida del 87</p>
-               </div>
+      <label for="c2" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf2.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
+        <div class="flex flex-nowrap">
+          <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">2</div>
+          <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
+            <h4 class="font-titulos text-xl uppercase text-texto">Five Nights at Freddy's 2</h4>
+            <p class="pt-1.25 text-texto/70">La mordida del 87</p>
+          </div>
+        </div>
+      </label>
             </div>
-         </label>
-      </div>
-      <div class="flex h-100 flex-nowrap justify-start">
+
+         <div class="flex h-full flex-nowrap justify-start">
       <input type="radio" name="slide" id="c3" class="peer hidden">
-         <label for="c3" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf3.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
-            <div class="flex flex-nowrap">
-               <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">3</div>
-               <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
-               <h4 class="font-titulos text-xl uppercase text-texto">Five Nights at Freddy's 3</h4>
-               <p class="pt-1.25 text-texto/70">Springtrap y el incendio</p>
-               </div>
+      <label for="c3" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf3.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
+        <div class="flex flex-nowrap">
+          <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">3</div>
+          <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
+            <h4 class="font-titulos text-xl uppercase text-texto">Five Nights at Freddy's 3</h4>
+            <p class="pt-1.25 text-texto/70">Springtrap y el incendio</p>
+          </div>
+        </div>
+      </label>
             </div>
-         </label>
-      </div>
-      <div class="flex h-100 flex-nowrap justify-start">
+
+         <div class="flex h-full flex-nowrap justify-start">
       <input type="radio" name="slide" id="c4" class="peer hidden">
-         <label for="c4" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf4.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
-            <div class="flex flex-nowrap">
-               <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">4</div>
-               <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
-               <h4 class="font-titulos text-xl uppercase text-texto">Five Nights at Freddy's 4</h4>
-               <p class="pt-1.25 text-texto/70">La mordida del 83</p>
-               </div>
+      <label for="c4" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnaf4.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
+        <div class="flex flex-nowrap">
+          <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">4</div>
+          <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
+            <h4 class="font-titulos text-xl uppercase text-texto">Five Nights at Freddy's 4</h4>
+            <p class="pt-1.25 text-texto/70">La mordida del 83</p>
+          </div>
+        </div>
+      </label>
             </div>
-         </label>
-      </div>
-      <div class="flex h-100 flex-nowrap justify-start">
+
+         <div class="flex h-full flex-nowrap justify-start">
       <input type="radio" name="slide" id="c5" class="peer hidden">
-         <label for="c5" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnafsl.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
-            <div class="flex flex-nowrap">
-               <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">SL</div>
-               <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
-               <h4 class="font-titulos text-xl uppercase text-texto">Sister Location</h4>
-               <p class="pt-1.25 text-texto/70">Elizabeth y el accidente con Circus Baby</p>
-               </div>
+      <label for="c5" class="mx-2.5 flex w-20 cursor-pointer items-end overflow-hidden rounded-[2rem] bg-cover bg-[url(MEDIA/IMG/fnafsl.webp)] shadow-[0px_10px_30px_-5px_rgba(0,0,0,0.8)] transition-all duration-600 ease-[cubic-bezier(.28,-0.03,0,.99)] peer-checked:w-150 peer-checked:[&_.description]:translate-y-0 peer-checked:[&_.description]:opacity-100">
+        <div class="flex flex-nowrap">
+          <div class="m-3.75 flex w-12.5 items-center justify-center rounded-full bg-botones font-titulos text-2xl">SL</div>
+          <div class="description flex h-20 w-130 translate-y-7.5 flex-col justify-center overflow-hidden opacity-0 transition-all duration-300 ease-in-out">
+            <h4 class="font-titulos text-xl uppercase text-texto">Sister Location</h4>
+            <p class="pt-1.25 text-texto/70">Elizabeth y el accidente con Circus Baby</p>
+          </div>
+        </div>
+      </label>
             </div>
-         </label>
       </div>
    </div>
  
+   <!-- TIMELINE -->
+
+   <section class="cronologia relative h-screen overflow-hidden bg-fondo">
+
+      <h2 class="absolute left-5 top-24 z-10 font-titulos text-5xl md:left-[10vw]">Historia Videojuegos</h2>
+
+      <div class="cronologia-track relative flex h-full w-max items-stretch gap-[15vw] px-[10vw]">
+
+         <div class="cronologia-linea absolute left-0 top-[60%] h-0.5 w-full origin-left bg-botones"></div>
+
+         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
+            <img src="MEDIA/IMG/henryywilliam.webp" alt="" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
+            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
+            <div class="hito-texto absolute left-0 top-[60%] mt-10">
+               <p class="font-titulos text-xl text-botones">70 - 1982</p>
+               <h3 class="font-titulos text-3xl">Henry Emily y William Afton</h3>
+               <p class="mt-2 text-texto/70">Henry Emily y William Afton se asocian para fundar Fredbear's Family Diner. Allí introducen los primeros trajes híbridos de springlock, como Fredbear y Spring Bonnie, que funcionan tanto como animatrónicos autónomos como disfraces para empleados humanos. El negocio tiene éxito y da origen a la compañía Fazbear Entertainment.</p>
+            </div>
+         </article>
+
+         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
+            <img src="MEDIA/IMG/TheBiteof83.webp" alt="mordida de 1983" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
+            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
+            <div class="hito-texto absolute left-0 top-[60%] mt-10">
+               <p class="font-titulos text-xl text-botones">1983</p>
+               <h3 class="font-titulos text-3xl">La Mordida del 83</h3>
+               <p class="mt-2 text-texto/70">En Fredbear's Family Diner, el hijo menor de William sufre el acoso de su hermano mayor, Michael Afton. En su cumpleaños, Michael y sus amigos lo meten en la boca de Fredbear, cuya mandíbula se cierra y destroza el cráneo. El niño queda en coma, dando acontecimiento a las alucinaciones conocidas como "Nightmare" en el FnaF4. El niño muere poco después en el hospital, un evento que desata la locura de William.</p>
+            </div>
+         </article>
+
+         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
+            <img src="MEDIA/IMG/charliepuppet.webp" alt="" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
+            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
+            <div class="hito-texto absolute left-0 top-[60%] mt-10">
+               <p class="font-titulos text-xl text-botones">1983 - 1985</p>
+               <h3 class="font-titulos text-3xl">La traición a Henry</h3>
+               <p class="mt-2 text-texto/70">Llevado por los celos y el rencor hacia Henry, William asesina a Charlie Emily, la hija de Henry, fuera del restaurante; su alma posee a Puppet, quien se volvería un personaje clave más adelante.</p>
+            </div>
+         </article>
+
+         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
+            <img src="MEDIA/IMG/BabyMinigame.webp" alt="Elizabeth and Baby" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
+            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
+            <div class="hito-texto absolute left-0 top-[60%] mt-10">
+               <p class="font-titulos text-xl text-botones">1983 - 1985</p>
+               <h3 class="font-titulos text-3xl">El incidente de Elizabeth</h3>
+               <p class="mt-2 text-texto/70">Poco después, William crea en secreto los animatrónicos Funtime en Circus Baby's Pizza World con el propósito de capturar niños. Su propia hija, Elizabeth Afton, se acerca sola a Circus Baby y es asesinada por el robot, quedando su alma atrapada dentro de él.</p>
+            </div>
+         </article>
+
+         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
+            <img src="MEDIA/IMG/Fifth_body.webp" alt="Elizabeth and Baby" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
+            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
+            <div class="hito-texto absolute left-0 top-[60%] mt-10">
+               <p class="font-titulos text-xl text-botones">1985</p>
+               <h3 class="font-titulos text-3xl">Los niños desaparecidos</h3>
+               <p class="mt-2 text-texto/70">En la primera pizzería Freddy Fazbear's Pizza, William Afton se viste con el traje de Spring Bonnie, atrae a cinco niños a la trastienda y los asesina (Susie, Jeremy, Gabriel, Fritz y Cassidy). Con la ayuda de Puppet, sus almas pasan a poseer a Freddy, Bonnie, Chica, Foxy y Golden Freddy. El local cierra debido a la investigación y los malos olores de los trajes.</p>
+            </div>
+         </article>
+
+         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
+            <img src="MEDIA/IMG/bunker.webp" alt="Bunker Sister Location" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
+            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
+            <div class="hito-texto absolute left-0 top-[60%] mt-10">
+               <p class="font-titulos text-xl text-botones">Media/finales de los 80</p>
+               <h3 class="font-titulos text-3xl">El búnker subterráneo</h3>
+               <p class="mt-2 text-texto/70">Por orden de William, Michael baja a las instalaciones subterráneas de Circus Baby's Entertainment and Rental, donde ocurre todo Sister Location. Allí, los animatrónicos Funtime, fusionados en Ennard, engañan a Michael, lo destripan con el Scooper y usan su cuerpo como disfraz para escapar.</p>
+            </div>
+         </article>
+
+         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
+            <img src="MEDIA/IMG/michaelremanente.webp" alt="Michael Afton vomitando a Ennard" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
+            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
+            <div class="hito-texto absolute left-0 top-[60%] mt-10">
+               <p class="font-titulos text-xl text-botones">Media/finales de los 80</p>
+               <h3 class="font-titulos text-3xl">Posesion de Michael</h3>
+               <p class="mt-2 text-texto/70">El cadáver se vuelve tan inestable y llamativo que a Ennard ya no le sirve. Al final Michael vomita toda la masa de cables y ojos metálicos de Ennard a las cloacas. Michael cae muerto al suelo... pero solo por un segundo. Entonces se escucha la voz de Baby repitiendo: "No morirás, no morirás". Gracias al Remanente que el Scooper le inyectó cuando lo destripó, su alma queda anclada a su propio cuerpo podrido y se levanta de nuevo como un muerto viviente.</p>
+            </div>
+         </article>
+
+         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
+            <img src="MEDIA/IMG/mangle.webp" alt="Mordida del 87" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
+            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
+            <div class="hito-texto absolute left-0 top-[60%] mt-10">
+               <p class="font-titulos text-xl text-botones">1987</p>
+               <h3 class="font-titulos text-3xl">La Mordida del 87</h3>
+               <p class="mt-2 text-texto/70">Abre una nueva pizzería Freddy Fazbear's Pizza con los animatrónicos Toy. William vuelve a infiltrarse y comete otra serie de asesinatos. Jeremy Fitzgerald trabaja como guardia nocturno durante una semana y, en su turno diurno final, un animatrónico, se suele atribuir a Mangle, le muerde el lóbulo frontal. El local cierra definitivamente y los animatrónicos Toy son desechados.</p>
+            </div>
+         </article>
+
+         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
+            <img src="MEDIA/IMG/reapertura.webp" alt="reapertura Freddy's" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
+            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
+            <div class="hito-texto absolute left-0 top-[60%] mt-10">
+               <p class="font-titulos text-xl text-botones">1993</p>
+               <h3 class="font-titulos text-3xl">Reapertura y cierre final</h3>
+               <p class="mt-2 text-texto/70">Freddy Fazbear's Pizza reabre en un local más pequeño reutilizando a los animatrónicos originales. Michael Afton, bajo el alias Mike Schmidt, trabaja como guardia nocturno para investigar los sucesos de su padre y buscar redención. Es despedido por manipular a los animatrónicos y por su "mal olor", producto de su estado cadavérico. A finales de año, el restaurante cierra para siempre.</p>
+            </div>
+         </article>
+
+         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
+            <img src="MEDIA/IMG/Williammuere.webp" alt="El fin de William Afton" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
+            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
+            <div class="hito-texto absolute left-0 top-[60%] mt-10">
+               <p class="font-titulos text-xl text-botones">Post-1993</p>
+               <h3 class="font-titulos text-3xl">El fin de William Afton</h3>
+               <p class="mt-2 text-texto/70">William regresa al local abandonado para destruir a los animatrónicos y extraer su Remanente. Al hacerlo, libera a las almas de los niños, que lo acorralan en la sala segura. Para protegerse, William se mete en el traje defectuoso de Spring Bonnie. La humedad hace que los springlocks fallen, aplastándolo mortalmente. Queda sellado en la habitación durante tres décadas.</p>
+            </div>
+         </article>
+
+         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
+            <img src="MEDIA/IMG/springtrap.webp" alt="Fazbear's Fright" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
+            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
+            <div class="hito-texto absolute left-0 top-[60%] mt-10">
+               <p class="font-titulos text-xl text-botones">2023</p>
+               <h3 class="font-titulos text-3xl">Fazbear's Fright</h3>
+               <p class="mt-2 text-texto/70">Treinta años después del cierre de la pizzería, abre la atracción de terror Fazbear's Fright. Sus encargados encuentran a Springtrap, osea William Afton dentro del traje de Spring Bonnie luego de morir dentro y que su alma quedase atrapada y lo llevan al lugar. Michael Afton trabaja como guardia de seguridad. Al final de la semana, el local arde en llamas y queda destruido, pero Springtrap sobrevive al incendio.</p>
+            </div>
+         </article>
+
+         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
+            <img src="MEDIA/IMG/incendio.webp" alt="El gran incendio final" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
+            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
+            <div class="hito-texto absolute left-0 top-[60%] mt-10">
+               <p class="font-titulos text-xl text-botones">2023+</p>
+               <h3 class="font-titulos text-3xl">El gran incendio final</h3>
+               <p class="mt-2 text-texto/70">Henry Emily regresa tras décadas de silencio para terminar con todo. Contrata a Michael para gestionar una pizzería falsa que sirve como trampa laberíntica. Allí atraen a todos los animatrónicos poseídos restantes: Scraptrap (William), Scrap Baby (Elizabeth), Molten Freddy (Ennard) y Lefty (que contiene a Puppet/Charlie). Henry sella el edificio y le prende fuego, liberando finalmente a todas las almas y poniendo fin a la era clásica de Afton.</p>
+            </div>
+         </article>
+
+         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
+            <img src="MEDIA/IMG/kidfaceUCN.webp" alt="Ultimate Custom Night" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
+            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
+            <div class="hito-texto absolute left-0 top-[60%] mt-10">
+               <p class="font-titulos text-xl text-botones">Post-Incendio</p>
+               <h3 class="font-titulos text-3xl">Ultimate Custom Night</h3>
+               <p class="mt-2 text-texto/70">Tras su muerte en el incendio, William Afton es atrapado en un purgatorio personal creado por "El que No Debiste Matar", osea Cassidy, el alma vengativa dentro de Golden Freddy. Es torturado eternamente por versiones de todas sus creaciones y víctimas.</p>
+            </div>
+         </article>
+      </div>
+   </section>
+
    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
    <script src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>

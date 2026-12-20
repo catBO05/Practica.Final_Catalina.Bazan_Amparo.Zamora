@@ -15,25 +15,22 @@ gsap.ticker.lagSmoothing(0);
 
 
 if (reducirMovimiento) {
-    // Sin animaciones: quitamos la clase .js y la web se ve "normal" (sin persiana ni scroll horizontal)
     document.documentElement.classList.remove('js');
 } else {
     animarPagina();
+    animarCronologia();
 }
 
 
 function animarPagina() {
 
-    /* ---------- 1 · LA PERSIANA: pin + scrub ----------
-       Una timeline atada al scroll. Mientras la portada está fijada (pin),
-       el scroll hace avanzar la timeline como si fuera la barra de un vídeo. */
     const portada = gsap.timeline({
         scrollTrigger: {
             trigger: '.portada',
-            start: 'top top',      // cuando la parte de arriba de la portada toca arriba de la pantalla
-            end: '+=120%',         // ...y durante 1,2 pantallas de scroll
-            pin: true,             // la portada se queda fija mientras tanto
-            scrub: 1,              // la animación sigue al scroll (con 1 s de suavizado)
+            start: 'top top',
+            end: '+=850%',
+            pin: true,
+            scrub: 1,
             markers: verMarcadores
         }
     });
@@ -41,6 +38,72 @@ function animarPagina() {
     portada
         .to('.persiana', { yPercent: -100, ease: 'none' })
         .from('.portada-foto', { scale: 1.25, ease: 'none' }, 0)
-        .from('.portada-titulo .linea-texto', { yPercent: 110, stagger: 0.15 }, 0.45)
-        .from('.portada-sub', { autoAlpha: 0, y: 20, stagger: 0.1 }, '<0.2');
+
+        .from('.portada-sub', { autoAlpha: 0, y: 20, stagger: 0.1 }, 0.65)
+        .to('.portada-sub', { autoAlpha: 0, y: -20, stagger: 0.1 }, 1.6)
+
+        .from('.portada-nombre', { autoAlpha: 0, y: 20, stagger: 0.1 }, 2.3)
+        .to('.portada-nombre', { autoAlpha: 0, y: -20, stagger: 0.1 }, 3.6);
+}
+
+// TIMELINE ANIMACION 
+function animarCronologia() {
+
+    const track = document.querySelector('.cronologia-track');
+    const distancia = () => Math.max(1, track.scrollWidth - window.innerWidth);
+
+    // 1) La pista se mueve en horizontal mientras la sección está fija
+    const scrollHorizontal = gsap.to(track, {
+        x: () => -distancia(),
+        ease: 'none',
+        scrollTrigger: {
+            trigger: '.cronologia',
+            start: 'top top',
+            end: () => '+=' + distancia(),
+            pin: true,
+            scrub: 1,
+            invalidateOnRefresh: true,
+            markers: verMarcadores
+        }
+    });
+
+    // 2) La línea crece con el mismo scroll
+    gsap.fromTo('.cronologia-linea',
+        { scaleX: 0 },
+        {
+            scaleX: 1,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '.cronologia',
+                start: 'top top',
+                end: () => '+=' + distancia(),
+                scrub: 1,
+                invalidateOnRefresh: true
+            }
+        }
+    );
+
+    // 3) Cada hito aparece al entrar por la derecha (el primero, al llegar a la sección)
+    gsap.utils.toArray('.hito').forEach(function (hito, i) {
+
+        const aparicion = gsap.timeline({
+            scrollTrigger: i === 0
+                ? {
+                    trigger: '.cronologia',
+                    start: 'top 60%',
+                    toggleActions: 'play none none reverse'
+                  }
+                : {
+                    trigger: hito,
+                    containerAnimation: scrollHorizontal,
+                    start: 'left 75%',
+                    toggleActions: 'play none none reverse'
+                  }
+        });
+
+        aparicion
+            .from(hito.querySelector('.hito-punto'), { scale: 0, duration: 0.3 })
+            .from(hito.querySelector('.hito-img'),   { autoAlpha: 0, y: 40, duration: 0.6 }, '<0.1')
+            .from(hito.querySelector('.hito-texto'), { autoAlpha: 0, y: 40, duration: 0.6 }, '<0.15');
+    });
 }
