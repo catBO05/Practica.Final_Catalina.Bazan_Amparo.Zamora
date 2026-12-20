@@ -251,145 +251,147 @@
  
 
    <!-- TIMELINE -->
-   <section class="cronologia relative h-screen overflow-hidden" id="historia">
+   <section class="cronologia relative px-5 py-20 md:h-svh md:overflow-hidden md:p-0" id="historia">
 
-      <h2 class="absolute left-5 top-24 z-10 font-titulos text-5xl md:left-[10vw]">Historia Videojuegos</h2>
+   <h2 class="mb-4 font-titulos text-4xl md:absolute md:left-[10vw] md:top-24 md:z-10 md:mb-0 md:text-5xl">Historia Videojuegos</h2>
+   <p class="mb-10 max-w-prose text-texto/70 md:hidden">De los primeros trajes de Fredbear's al purgatorio final: la historia de William Afton, en orden.</p>
 
-      <div class="cronologia-track relative flex h-full w-max items-stretch gap-[15vw] px-[10vw]">
+   <div class="cronologia-track relative flex w-full flex-col gap-12 md:h-full md:w-max md:flex-row md:items-stretch md:gap-[15vw] md:px-[10vw]">
 
-         <div class="cronologia-linea absolute left-0 top-[60%] h-0.5 w-full origin-left bg-botones"></div>
+      <div class="cronologia-linea absolute left-[7px] top-0 h-full w-0.5 origin-top bg-botones md:left-0 md:top-[60%] md:h-0.5 md:w-full md:origin-left"></div>
 
-         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
-            <img src="MEDIA/IMG/henryywilliam.webp" alt="" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
-            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
-            <div class="hito-texto absolute left-0 top-[60%] mt-10">
-               <p class="font-titulos text-xl text-botones">70 - 1982</p>
-               <h3 class="font-titulos text-3xl">Henry Emily y William Afton</h3>
-               <p class="mt-2 text-texto/70">Henry Emily y William Afton se asocian para fundar Fredbear's Family Diner. Allí introducen los primeros trajes híbridos de springlock, como Fredbear y Spring Bonnie, que funcionan tanto como animatrónicos autónomos como disfraces para empleados humanos. El negocio tiene éxito y da origen a la compañía Fazbear Entertainment.</p>
-            </div>
-         </article>
+      <article class="hito relative flex w-full flex-col pl-8 md:block md:h-full md:w-[26rem] md:shrink-0 md:pl-0">
+         <img src="MEDIA/IMG/henryywilliam.webp" alt="" class="hito-img order-2 mt-4 h-44 w-full rounded-2xl object-cover sm:h-56 md:absolute md:bottom-[40%] md:left-0 md:order-none md:mb-10 md:mt-0 md:h-[30vh]">
+         <span class="hito-punto absolute left-0 top-1.5 size-4 rounded-full bg-botones md:top-[60%] md:-translate-y-1/2"></span>
+         <div class="hito-texto order-1 md:absolute md:left-0 md:top-[60%] md:mt-10">
+            <p class="font-titulos text-xl text-botones">70 - 1982</p>
+            <h3 class="font-titulos text-2xl md:text-3xl">Henry Emily y William Afton</h3>
+            <p class="mt-2 text-sm text-texto/70 md:text-base">Henry Emily y William Afton se asocian para fundar Fredbear's Family Diner. Allí introducen los primeros trajes híbridos de springlock, como Fredbear y Spring Bonnie, que funcionan tanto como animatrónicos autónomos como disfraces para empleados humanos. El negocio tiene éxito y da origen a la compañía Fazbear Entertainment.</p>
+         </div>
+      </article>
 
-         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
-            <img src="MEDIA/IMG/TheBiteof83.webp" alt="mordida de 1983" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
-            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
-            <div class="hito-texto absolute left-0 top-[60%] mt-10">
-               <p class="font-titulos text-xl text-botones">1983</p>
-               <h3 class="font-titulos text-3xl">La Mordida del 83</h3>
-               <p class="mt-2 text-texto/70">En Fredbear's Family Diner, el hijo menor de William sufre el acoso de su hermano mayor, Michael Afton. En su cumpleaños, Michael y sus amigos lo meten en la boca de Fredbear, cuya mandíbula se cierra y destroza el cráneo. El niño queda en coma, tiene alucinaciones conocidas como "Nightmare". El niño muere poco después en el hospital, un evento que desata la locura de William.</p>
-            </div>
-         </article>
+      <article class="hito relative flex w-full flex-col pl-8 md:block md:h-full md:w-[26rem] md:shrink-0 md:pl-0">
+         <img src="MEDIA/IMG/TheBiteof83.webp" alt="mordida de 1983" class="hito-img order-2 mt-4 h-44 w-full rounded-2xl object-cover sm:h-56 md:absolute md:bottom-[40%] md:left-0 md:order-none md:mb-10 md:mt-0 md:h-[30vh]">
+         <span class="hito-punto absolute left-0 top-1.5 size-4 rounded-full bg-botones md:top-[60%] md:-translate-y-1/2"></span>
+         <div class="hito-texto order-1 md:absolute md:left-0 md:top-[60%] md:mt-10">
+            <p class="font-titulos text-xl text-botones">1983</p>
+            <h3 class="font-titulos text-2xl md:text-3xl">La Mordida del 83</h3>
+            <p class="mt-2 text-sm text-texto/70 md:text-base">En Fredbear's Family Diner, el hijo menor de William sufre el acoso de su hermano mayor, Michael Afton. En su cumpleaños, Michael y sus amigos lo meten en la boca de Fredbear, cuya mandíbula se cierra y destroza el cráneo. El niño queda en coma, tiene alucinaciones conocidas como "Nightmare". El niño muere poco después en el hospital, un evento que desata la locura de William.</p>
+         </div>
+      </article>
 
-         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
-            <img src="MEDIA/IMG/charliepuppet.webp" alt="" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
-            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
-            <div class="hito-texto absolute left-0 top-[60%] mt-10">
-               <p class="font-titulos text-xl text-botones">1983 - 1985</p>
-               <h3 class="font-titulos text-3xl">La traición a Henry</h3>
-               <p class="mt-2 text-texto/70">Llevado por los celos y el rencor hacia Henry, William asesina a Charlie Emily, la hija de Henry, fuera del restaurante; su alma posee a Puppet, quien se volvería un personaje clave más adelante.</p>
-            </div>
-         </article>
+      <article class="hito relative flex w-full flex-col pl-8 md:block md:h-full md:w-[26rem] md:shrink-0 md:pl-0">
+         <img src="MEDIA/IMG/charliepuppet.webp" alt="" class="hito-img order-2 mt-4 h-44 w-full rounded-2xl object-cover sm:h-56 md:absolute md:bottom-[40%] md:left-0 md:order-none md:mb-10 md:mt-0 md:h-[30vh]">
+         <span class="hito-punto absolute left-0 top-1.5 size-4 rounded-full bg-botones md:top-[60%] md:-translate-y-1/2"></span>
+         <div class="hito-texto order-1 md:absolute md:left-0 md:top-[60%] md:mt-10">
+            <p class="font-titulos text-xl text-botones">1983 - 1985</p>
+            <h3 class="font-titulos text-2xl md:text-3xl">La traición a Henry</h3>
+            <p class="mt-2 text-sm text-texto/70 md:text-base">Llevado por los celos y el rencor hacia Henry, William asesina a Charlie Emily, la hija de Henry, fuera del restaurante; su alma posee a Puppet, quien se volvería un personaje clave más adelante.</p>
+         </div>
+      </article>
 
-         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
-            <img src="MEDIA/IMG/BabyMinigame.webp" alt="Elizabeth and Baby" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
-            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
-            <div class="hito-texto absolute left-0 top-[60%] mt-10">
-               <p class="font-titulos text-xl text-botones">1983 - 1985</p>
-               <h3 class="font-titulos text-3xl">El incidente de Elizabeth</h3>
-               <p class="mt-2 text-texto/70">Poco después, William crea en secreto los animatrónicos Funtime en Circus Baby's Pizza World con el propósito de capturar niños. Su propia hija, Elizabeth Afton, se acerca sola a Circus Baby y es asesinada por el robot, quedando su alma atrapada dentro de él.</p>
-            </div>
-         </article>
+      <article class="hito relative flex w-full flex-col pl-8 md:block md:h-full md:w-[26rem] md:shrink-0 md:pl-0">
+         <img src="MEDIA/IMG/BabyMinigame.webp" alt="Elizabeth and Baby" class="hito-img order-2 mt-4 h-44 w-full rounded-2xl object-cover sm:h-56 md:absolute md:bottom-[40%] md:left-0 md:order-none md:mb-10 md:mt-0 md:h-[30vh]">
+         <span class="hito-punto absolute left-0 top-1.5 size-4 rounded-full bg-botones md:top-[60%] md:-translate-y-1/2"></span>
+         <div class="hito-texto order-1 md:absolute md:left-0 md:top-[60%] md:mt-10">
+            <p class="font-titulos text-xl text-botones">1983 - 1985</p>
+            <h3 class="font-titulos text-2xl md:text-3xl">El incidente de Elizabeth</h3>
+            <p class="mt-2 text-sm text-texto/70 md:text-base">Poco después, William crea en secreto los animatrónicos Funtime en Circus Baby's Pizza World con el propósito de capturar niños. Su propia hija, Elizabeth Afton, se acerca sola a Circus Baby y es asesinada por el robot, quedando su alma atrapada dentro de él.</p>
+         </div>
+      </article>
 
-         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
-            <img src="MEDIA/IMG/Fifth_body.webp" alt="Elizabeth and Baby" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
-            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
-            <div class="hito-texto absolute left-0 top-[60%] mt-10">
-               <p class="font-titulos text-xl text-botones">1985</p>
-               <h3 class="font-titulos text-3xl">Los niños desaparecidos</h3>
-               <p class="mt-2 text-texto/70">En la primera pizzería Freddy Fazbear's Pizza, William Afton se viste con el traje de Spring Bonnie, atrae a cinco niños a la trastienda y los asesina (Susie, Jeremy, Gabriel, Fritz y Cassidy). Con la ayuda de Puppet, sus almas pasan a poseer a Freddy, Bonnie, Chica, Foxy y Golden Freddy. El local cierra debido a la investigación y los malos olores de los trajes.</p>
-            </div>
-         </article>
+      <article class="hito relative flex w-full flex-col pl-8 md:block md:h-full md:w-[26rem] md:shrink-0 md:pl-0">
+         <img src="MEDIA/IMG/Fifth_body.webp" alt="Elizabeth and Baby" class="hito-img order-2 mt-4 h-44 w-full rounded-2xl object-cover sm:h-56 md:absolute md:bottom-[40%] md:left-0 md:order-none md:mb-10 md:mt-0 md:h-[30vh]">
+         <span class="hito-punto absolute left-0 top-1.5 size-4 rounded-full bg-botones md:top-[60%] md:-translate-y-1/2"></span>
+         <div class="hito-texto order-1 md:absolute md:left-0 md:top-[60%] md:mt-10">
+            <p class="font-titulos text-xl text-botones">1985</p>
+            <h3 class="font-titulos text-2xl md:text-3xl">Los niños desaparecidos</h3>
+            <p class="mt-2 text-sm text-texto/70 md:text-base">En la primera pizzería Freddy Fazbear's Pizza, William Afton se viste con el traje de Spring Bonnie, atrae a cinco niños a la trastienda y los asesina (Susie, Jeremy, Gabriel, Fritz y Cassidy). Con la ayuda de Puppet, sus almas pasan a poseer a Freddy, Bonnie, Chica, Foxy y Golden Freddy. El local cierra debido a la investigación y los malos olores de los trajes.</p>
+         </div>
+      </article>
 
-         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
-            <img src="MEDIA/IMG/bunker.webp" alt="Bunker Sister Location" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
-            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
-            <div class="hito-texto absolute left-0 top-[60%] mt-10">
-               <p class="font-titulos text-xl text-botones">Media/finales de los 80</p>
-               <h3 class="font-titulos text-3xl">El búnker subterráneo</h3>
-               <p class="mt-2 text-texto/70">Por orden de William, Michael baja a las instalaciones subterráneas de Circus Baby's Entertainment and Rental, donde ocurre todo Sister Location. Allí, los animatrónicos Funtime, fusionados en Ennard, engañan a Michael, lo destripan con el Scooper y usan su cuerpo como disfraz para escapar.</p>
-            </div>
-         </article>
+      <article class="hito relative flex w-full flex-col pl-8 md:block md:h-full md:w-[26rem] md:shrink-0 md:pl-0">
+         <img src="MEDIA/IMG/bunker.webp" alt="Bunker Sister Location" class="hito-img order-2 mt-4 h-44 w-full rounded-2xl object-cover sm:h-56 md:absolute md:bottom-[40%] md:left-0 md:order-none md:mb-10 md:mt-0 md:h-[30vh]">
+         <span class="hito-punto absolute left-0 top-1.5 size-4 rounded-full bg-botones md:top-[60%] md:-translate-y-1/2"></span>
+         <div class="hito-texto order-1 md:absolute md:left-0 md:top-[60%] md:mt-10">
+            <p class="font-titulos text-xl text-botones">Media/finales de los 80</p>
+            <h3 class="font-titulos text-2xl md:text-3xl">El búnker subterráneo</h3>
+            <p class="mt-2 text-sm text-texto/70 md:text-base">Por orden de William, Michael baja a las instalaciones subterráneas de Circus Baby's Entertainment and Rental, donde ocurre todo Sister Location. Allí, los animatrónicos Funtime, fusionados en Ennard, engañan a Michael, lo destripan con el Scooper y usan su cuerpo como disfraz para escapar.</p>
+         </div>
+      </article>
 
-         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
-            <img src="MEDIA/IMG/michaelremanente.webp" alt="Michael Afton vomitando a Ennard" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
-            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
-            <div class="hito-texto absolute left-0 top-[60%] mt-10">
-               <p class="font-titulos text-xl text-botones">Media/finales de los 80</p>
-               <h3 class="font-titulos text-3xl">Posesion de Michael</h3>
-               <p class="mt-2 text-texto/70">El cadáver se vuelve tan inestable que a Ennard ya no le sirve. Al final Michael vomita toda la masa de cables de Ennard. Michael cae muerto al suelo por un segundo. Entonces se escucha la voz de Baby repitiendo: "No morirás, no morirás". Gracias al Remanente que el Scooper le inyectó cuando lo destripó, su alma queda anclada a su propio cuerpo y se levanta de nuevo como un muerto viviente.</p>
-            </div>
-         </article>
+      <article class="hito relative flex w-full flex-col pl-8 md:block md:h-full md:w-[26rem] md:shrink-0 md:pl-0">
+         <img src="MEDIA/IMG/michaelremanente.webp" alt="Michael Afton vomitando a Ennard" class="hito-img order-2 mt-4 h-44 w-full rounded-2xl object-cover sm:h-56 md:absolute md:bottom-[40%] md:left-0 md:order-none md:mb-10 md:mt-0 md:h-[30vh]">
+         <span class="hito-punto absolute left-0 top-1.5 size-4 rounded-full bg-botones md:top-[60%] md:-translate-y-1/2"></span>
+         <div class="hito-texto order-1 md:absolute md:left-0 md:top-[60%] md:mt-10">
+            <p class="font-titulos text-xl text-botones">Media/finales de los 80</p>
+            <h3 class="font-titulos text-2xl md:text-3xl">Posesion de Michael</h3>
+            <p class="mt-2 text-sm text-texto/70 md:text-base">El cadáver se vuelve tan inestable que a Ennard ya no le sirve. Al final Michael vomita toda la masa de cables de Ennard. Michael cae muerto al suelo por un segundo. Entonces se escucha la voz de Baby repitiendo: "No morirás, no morirás". Gracias al Remanente que el Scooper le inyectó cuando lo destripó, su alma queda anclada a su propio cuerpo y se levanta de nuevo como un muerto viviente.</p>
+         </div>
+      </article>
 
-         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
-            <img src="MEDIA/IMG/mangle.webp" alt="Mordida del 87" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
-            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
-            <div class="hito-texto absolute left-0 top-[60%] mt-10">
-               <p class="font-titulos text-xl text-botones">1987</p>
-               <h3 class="font-titulos text-3xl">La Mordida del 87</h3>
-               <p class="mt-2 text-texto/70">Abre una nueva pizzería Freddy Fazbear's Pizza con los animatrónicos Toy. William vuelve a infiltrarse y comete otra serie de asesinatos. Jeremy Fitzgerald trabaja como guardia nocturno durante una semana y, en su turno diurno final, un animatrónico, se suele atribuir a Mangle, le muerde el lóbulo frontal. El local cierra definitivamente y los animatrónicos Toy son desechados.</p>
-            </div>
-         </article>
+      <article class="hito relative flex w-full flex-col pl-8 md:block md:h-full md:w-[26rem] md:shrink-0 md:pl-0">
+         <img src="MEDIA/IMG/mangle.webp" alt="Mordida del 87" class="hito-img order-2 mt-4 h-44 w-full rounded-2xl object-cover sm:h-56 md:absolute md:bottom-[40%] md:left-0 md:order-none md:mb-10 md:mt-0 md:h-[30vh]">
+         <span class="hito-punto absolute left-0 top-1.5 size-4 rounded-full bg-botones md:top-[60%] md:-translate-y-1/2"></span>
+         <div class="hito-texto order-1 md:absolute md:left-0 md:top-[60%] md:mt-10">
+            <p class="font-titulos text-xl text-botones">1987</p>
+            <h3 class="font-titulos text-2xl md:text-3xl">La Mordida del 87</h3>
+            <p class="mt-2 text-sm text-texto/70 md:text-base">Abre una nueva pizzería Freddy Fazbear's Pizza con los animatrónicos Toy. William vuelve a infiltrarse y comete otra serie de asesinatos. Jeremy Fitzgerald trabaja como guardia nocturno durante una semana y, en su turno diurno final, un animatrónico, se suele atribuir a Mangle, le muerde el lóbulo frontal. El local cierra definitivamente y los animatrónicos Toy son desechados.</p>
+         </div>
+      </article>
 
-         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
-            <img src="MEDIA/IMG/reapertura.webp" alt="reapertura Freddy's" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
-            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
-            <div class="hito-texto absolute left-0 top-[60%] mt-10">
-               <p class="font-titulos text-xl text-botones">1993</p>
-               <h3 class="font-titulos text-3xl">Reapertura y cierre final</h3>
-               <p class="mt-2 text-texto/70">Freddy Fazbear's Pizza reabre en un local más pequeño reutilizando a los animatrónicos originales. Michael Afton, bajo el alias Mike Schmidt, trabaja como guardia nocturno para investigar los sucesos de su padre y buscar redención. Es despedido por manipular a los animatrónicos y por su "mal olor", producto de su estado cadavérico. A finales de año, el restaurante cierra para siempre.</p>
-            </div>
-         </article>
+      <article class="hito relative flex w-full flex-col pl-8 md:block md:h-full md:w-[26rem] md:shrink-0 md:pl-0">
+         <img src="MEDIA/IMG/reapertura.webp" alt="reapertura Freddy's" class="hito-img order-2 mt-4 h-44 w-full rounded-2xl object-cover sm:h-56 md:absolute md:bottom-[40%] md:left-0 md:order-none md:mb-10 md:mt-0 md:h-[30vh]">
+         <span class="hito-punto absolute left-0 top-1.5 size-4 rounded-full bg-botones md:top-[60%] md:-translate-y-1/2"></span>
+         <div class="hito-texto order-1 md:absolute md:left-0 md:top-[60%] md:mt-10">
+            <p class="font-titulos text-xl text-botones">1993</p>
+            <h3 class="font-titulos text-2xl md:text-3xl">Reapertura y cierre final</h3>
+            <p class="mt-2 text-sm text-texto/70 md:text-base">Freddy Fazbear's Pizza reabre en un local más pequeño reutilizando a los animatrónicos originales. Michael Afton, bajo el alias Mike Schmidt, trabaja como guardia nocturno para investigar los sucesos de su padre y buscar redención. Es despedido por manipular a los animatrónicos y por su "mal olor", producto de su estado cadavérico. A finales de año, el restaurante cierra para siempre.</p>
+         </div>
+      </article>
 
-         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
-            <img src="MEDIA/IMG/Williammuere.webp" alt="El fin de William Afton" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
-            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
-            <div class="hito-texto absolute left-0 top-[60%] mt-10">
-               <p class="font-titulos text-xl text-botones">Post-1993</p>
-               <h3 class="font-titulos text-3xl">El fin de William Afton</h3>
-               <p class="mt-2 text-texto/70">William regresa al local abandonado para destruir a los animatrónicos y extraer su Remanente. Al hacerlo, libera a las almas de los niños, que lo acorralan en la sala segura. Para protegerse, William se mete en el traje defectuoso de Spring Bonnie. La humedad hace que los springlocks fallen, aplastándolo mortalmente. Queda sellado en la habitación durante tres décadas.</p>
-            </div>
-         </article>
+      <article class="hito relative flex w-full flex-col pl-8 md:block md:h-full md:w-[26rem] md:shrink-0 md:pl-0">
+         <img src="MEDIA/IMG/Williammuere.webp" alt="El fin de William Afton" class="hito-img order-2 mt-4 h-44 w-full rounded-2xl object-cover sm:h-56 md:absolute md:bottom-[40%] md:left-0 md:order-none md:mb-10 md:mt-0 md:h-[30vh]">
+         <span class="hito-punto absolute left-0 top-1.5 size-4 rounded-full bg-botones md:top-[60%] md:-translate-y-1/2"></span>
+         <div class="hito-texto order-1 md:absolute md:left-0 md:top-[60%] md:mt-10">
+            <p class="font-titulos text-xl text-botones">Post-1993</p>
+            <h3 class="font-titulos text-2xl md:text-3xl">El fin de William Afton</h3>
+            <p class="mt-2 text-sm text-texto/70 md:text-base">William regresa al local abandonado para destruir a los animatrónicos y extraer su Remanente. Al hacerlo, libera a las almas de los niños, que lo acorralan en la sala segura. Para protegerse, William se mete en el traje defectuoso de Spring Bonnie. La humedad hace que los springlocks fallen, aplastándolo mortalmente. Queda sellado en la habitación durante tres décadas.</p>
+         </div>
+      </article>
 
-         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
-            <img src="MEDIA/IMG/springtrap.webp" alt="Fazbear's Fright" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
-            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
-            <div class="hito-texto absolute left-0 top-[60%] mt-10">
-               <p class="font-titulos text-xl text-botones">2023</p>
-               <h3 class="font-titulos text-3xl">Fazbear's Fright</h3>
-               <p class="mt-2 text-texto/70">Treinta años después del cierre de la pizzería, abre la atracción de terror Fazbear's Fright. Sus encargados encuentran a Springtrap, osea William Afton dentro del traje de Spring Bonnie luego de que su alma quedase atrapada. Michael Afton trabaja como guardia de seguridad allí. Al final de la semana, el local se incendia, pero Springtrap sobrevive al incendio.</p>
-            </div>
-         </article>
+      <article class="hito relative flex w-full flex-col pl-8 md:block md:h-full md:w-[26rem] md:shrink-0 md:pl-0">
+         <img src="MEDIA/IMG/springtrap.webp" alt="Fazbear's Fright" class="hito-img order-2 mt-4 h-44 w-full rounded-2xl object-cover sm:h-56 md:absolute md:bottom-[40%] md:left-0 md:order-none md:mb-10 md:mt-0 md:h-[30vh]">
+         <span class="hito-punto absolute left-0 top-1.5 size-4 rounded-full bg-botones md:top-[60%] md:-translate-y-1/2"></span>
+         <div class="hito-texto order-1 md:absolute md:left-0 md:top-[60%] md:mt-10">
+            <p class="font-titulos text-xl text-botones">2023</p>
+            <h3 class="font-titulos text-2xl md:text-3xl">Fazbear's Fright</h3>
+            <p class="mt-2 text-sm text-texto/70 md:text-base">Treinta años después del cierre de la pizzería, abre la atracción de terror Fazbear's Fright. Sus encargados encuentran a Springtrap, osea William Afton dentro del traje de Spring Bonnie luego de que su alma quedase atrapada. Michael Afton trabaja como guardia de seguridad allí. Al final de la semana, el local se incendia, pero Springtrap sobrevive al incendio.</p>
+         </div>
+      </article>
 
-         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
-            <img src="MEDIA/IMG/incendio.webp" alt="El gran incendio final" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
-            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
-            <div class="hito-texto absolute left-0 top-[60%] mt-10">
-               <p class="font-titulos text-xl text-botones">2023+</p>
-               <h3 class="font-titulos text-3xl">El gran incendio final</h3>
-               <p class="mt-2 text-texto/70">Henry Emily regresa para terminar con todo. Contrata a Michael para gestionar una pizzería falsa que sirve como trampa laberíntica. Allí atraen a todos los animatrónicos poseídos restantes: Scraptrap (William), Scrap Baby (Elizabeth), Molten Freddy (Ennard) y Lefty (que contiene a Puppet/Charlie). Henry edificio y le prende fuego al edificio, liberando finalmente a todas las almas.</p>
-            </div>
-         </article>
+      <article class="hito relative flex w-full flex-col pl-8 md:block md:h-full md:w-[26rem] md:shrink-0 md:pl-0">
+         <img src="MEDIA/IMG/incendio.webp" alt="El gran incendio final" class="hito-img order-2 mt-4 h-44 w-full rounded-2xl object-cover sm:h-56 md:absolute md:bottom-[40%] md:left-0 md:order-none md:mb-10 md:mt-0 md:h-[30vh]">
+         <span class="hito-punto absolute left-0 top-1.5 size-4 rounded-full bg-botones md:top-[60%] md:-translate-y-1/2"></span>
+         <div class="hito-texto order-1 md:absolute md:left-0 md:top-[60%] md:mt-10">
+            <p class="font-titulos text-xl text-botones">2023+</p>
+            <h3 class="font-titulos text-2xl md:text-3xl">El gran incendio final</h3>
+            <p class="mt-2 text-sm text-texto/70 md:text-base">Henry Emily regresa para terminar con todo. Contrata a Michael para gestionar una pizzería falsa que sirve como trampa laberíntica. Allí atraen a todos los animatrónicos poseídos restantes: Scraptrap (William), Scrap Baby (Elizabeth), Molten Freddy (Ennard) y Lefty (que contiene a Puppet/Charlie). Henry edificio y le prende fuego al edificio, liberando finalmente a todas las almas.</p>
+         </div>
+      </article>
 
-         <article class="hito relative h-full w-[80vw] shrink-0 md:w-[26rem]">
-            <img src="MEDIA/IMG/kidfaceUCN.webp" alt="Ultimate Custom Night" class="hito-img absolute bottom-[40%] left-0 mb-10 h-[30vh] w-full rounded-2xl object-cover">
-            <span class="hito-punto absolute left-0 top-[60%] size-4 -translate-y-1/2 rounded-full bg-botones"></span>
-            <div class="hito-texto absolute left-0 top-[60%] mt-10">
-               <p class="font-titulos text-xl text-botones">Post-Incendio</p>
-               <h3 class="font-titulos text-3xl">Ultimate Custom Night</h3>
-               <p class="mt-2 text-texto/70">Tras su muerte en el incendio, William Afton es atrapado en un purgatorio personal creado por "El que No Debiste Matar", osea Cassidy, el alma vengativa dentro de Golden Freddy. Es torturado eternamente por versiones de todas sus creaciones y víctimas.</p>
-            </div>
-         </article>
-      </div>
-   </section>
+      <article class="hito relative flex w-full flex-col pl-8 md:block md:h-full md:w-[26rem] md:shrink-0 md:pl-0">
+         <img src="MEDIA/IMG/kidfaceUCN.webp" alt="Ultimate Custom Night" class="hito-img order-2 mt-4 h-44 w-full rounded-2xl object-cover sm:h-56 md:absolute md:bottom-[40%] md:left-0 md:order-none md:mb-10 md:mt-0 md:h-[30vh]">
+         <span class="hito-punto absolute left-0 top-1.5 size-4 rounded-full bg-botones md:top-[60%] md:-translate-y-1/2"></span>
+         <div class="hito-texto order-1 md:absolute md:left-0 md:top-[60%] md:mt-10">
+            <p class="font-titulos text-xl text-botones">Post-Incendio</p>
+            <h3 class="font-titulos text-2xl md:text-3xl">Ultimate Custom Night</h3>
+            <p class="mt-2 text-sm text-texto/70 md:text-base">Tras su muerte en el incendio, William Afton es atrapado en un purgatorio personal creado por "El que No Debiste Matar", osea Cassidy, el alma vengativa dentro de Golden Freddy. Es torturado eternamente por versiones de todas sus creaciones y víctimas.</p>
+         </div>
+      </article>
+
+   </div>
+</section>
 
 
    <!-- I ALWAYS COME BACK -->

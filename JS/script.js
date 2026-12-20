@@ -79,62 +79,97 @@ function animarPagina() {
 // TIMELINE ANIMACION 
 function animarCronologia() {
 
-    const track = document.querySelector('.cronologia-track');
-    const distancia = () => Math.max(1, track.scrollWidth - window.innerWidth);
+    const mm = gsap.matchMedia();
 
-    // 1) La pista se mueve en horizontal mientras la sección está fija
-    const scrollHorizontal = gsap.to(track, {
-        x: () => -distancia(),
-        ease: 'none',
-        scrollTrigger: {
-            trigger: '.cronologia',
-            start: 'top top',
-            end: () => '+=' + distancia(),
-            pin: true,
-            scrub: 1,
-            invalidateOnRefresh: true,
-            markers: verMarcadores
-        }
-    });
+    // ESCRITORIO: horizontal con pin (tu código de siempre)
+    mm.add('(min-width: 768px)', function () {
 
-    // 2) La línea crece con el mismo scroll
-    gsap.fromTo('.cronologia-linea',
-        { scaleX: 0 },
-        {
-            scaleX: 1,
+        const track = document.querySelector('.cronologia-track');
+        const distancia = () => Math.max(1, track.scrollWidth - window.innerWidth);
+
+        const scrollHorizontal = gsap.to(track, {
+            x: () => -distancia(),
             ease: 'none',
             scrollTrigger: {
                 trigger: '.cronologia',
                 start: 'top top',
                 end: () => '+=' + distancia(),
+                pin: true,
                 scrub: 1,
-                invalidateOnRefresh: true
+                invalidateOnRefresh: true,
+                markers: verMarcadores
             }
-        }
-    );
-
-    // 3) Cada hito aparece al entrar por la derecha (el primero, al llegar a la sección)
-    gsap.utils.toArray('.hito').forEach(function (hito, i) {
-
-        const aparicion = gsap.timeline({
-            scrollTrigger: i === 0
-                ? {
-                    trigger: '.cronologia',
-                    start: 'top 60%',
-                    toggleActions: 'play none none reverse'
-                  }
-                : {
-                    trigger: hito,
-                    containerAnimation: scrollHorizontal,
-                    start: 'left 75%',
-                    toggleActions: 'play none none reverse'
-                  }
         });
 
-        aparicion
-            .from(hito.querySelector('.hito-punto'), { scale: 0, duration: 0.3 })
-            .from(hito.querySelector('.hito-img'),   { autoAlpha: 0, y: 40, duration: 0.6 }, '<0.1')
-            .from(hito.querySelector('.hito-texto'), { autoAlpha: 0, y: 40, duration: 0.6 }, '<0.15');
+        gsap.fromTo('.cronologia-linea',
+            { scaleX: 0 },
+            {
+                scaleX: 1,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.cronologia',
+                    start: 'top top',
+                    end: () => '+=' + distancia(),
+                    scrub: 1,
+                    invalidateOnRefresh: true
+                }
+            }
+        );
+
+        gsap.utils.toArray('.hito').forEach(function (hito, i) {
+            const aparicion = gsap.timeline({
+                scrollTrigger: i === 0
+                    ? {
+                        trigger: '.cronologia',
+                        start: 'top 60%',
+                        toggleActions: 'play none none reverse'
+                      }
+                    : {
+                        trigger: hito,
+                        containerAnimation: scrollHorizontal,
+                        start: 'left 75%',
+                        toggleActions: 'play none none reverse'
+                      }
+            });
+
+            aparicion
+                .from(hito.querySelector('.hito-punto'), { scale: 0, duration: 0.3 })
+                .from(hito.querySelector('.hito-img'),   { autoAlpha: 0, y: 40, duration: 0.6 }, '<0.1')
+                .from(hito.querySelector('.hito-texto'), { autoAlpha: 0, y: 40, duration: 0.6 }, '<0.15');
+        });
+    });
+
+    // MÓVIL: vertical, sin pin
+    mm.add('(max-width: 767px)', function () {
+
+        // La línea se dibuja hacia abajo mientras se avanza por la cronología
+        gsap.fromTo('.cronologia-linea',
+            { scaleY: 0 },
+            {
+                scaleY: 1,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.cronologia-track',
+                    start: 'top 70%',
+                    end: 'bottom 70%',
+                    scrub: 1
+                }
+            }
+        );
+
+        // Cada hito aparece al entrar por abajo
+        gsap.utils.toArray('.hito').forEach(function (hito) {
+            gsap.timeline({
+                scrollTrigger: {
+                    trigger: hito,
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                }
+            })
+                .from(hito.querySelector('.hito-punto'), { scale: 0, duration: 0.3 })
+                .from(hito.querySelector('.hito-texto'), { autoAlpha: 0, y: 30, duration: 0.6 }, '<0.1')
+                .from(hito.querySelector('.hito-img'),   { autoAlpha: 0, y: 30, duration: 0.6 }, '<0.15');
+        });
     });
 }
 
