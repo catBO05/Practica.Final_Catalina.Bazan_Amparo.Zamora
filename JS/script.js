@@ -19,6 +19,7 @@ if (reducirMovimiento) {
 } else {
     animarPagina();
     animarCronologia();
+    animarOjos();
 }
 
 
@@ -37,7 +38,7 @@ function animarPagina() {
 
     portada
         .to('.persiana', { yPercent: -100, ease: 'none' })
-        .from('.portada-foto', { scale: 1.25, ease: 'none' }, 0)
+        .from('.portada-foto', { scale: 2, ease: 'none' }, 0)
 
         .from('.portada-sub', { autoAlpha: 0, y: 20, stagger: 0.1 }, 0.65)
         .to('.portada-sub', { autoAlpha: 0, y: -20, stagger: 0.1 }, 1.6)
@@ -105,5 +106,54 @@ function animarCronologia() {
             .from(hito.querySelector('.hito-punto'), { scale: 0, duration: 0.3 })
             .from(hito.querySelector('.hito-img'),   { autoAlpha: 0, y: 40, duration: 0.6 }, '<0.1')
             .from(hito.querySelector('.hito-texto'), { autoAlpha: 0, y: 40, duration: 0.6 }, '<0.15');
+    });
+}
+
+
+// PRUEBA ANIMAR OJOS
+
+function animarOjos() {
+
+    const ojos = gsap.utils.toArray('.ojo');
+    const imagenes = gsap.utils.toArray('.ojo-img');
+    let siguienteMirada = null;
+
+    gsap.set(imagenes, { scale: 1.6 });
+
+    gsap.timeline({
+        scrollTrigger: {
+            trigger: '.final',
+            start: 'top 60%',
+            toggleActions: 'play none none reverse'
+        }
+    })
+        .from(ojos, { autoAlpha: 0, scale: 0.8, duration: 1, stagger: 0.15 })
+        .from('.final-frase', { autoAlpha: 0, y: 30, duration: 0.8 }, '-=0.4');
+
+    function mirar() {
+        if (siguienteMirada) siguienteMirada.kill();
+
+        gsap.to(imagenes, {
+            xPercent: gsap.utils.random(-6, 6),
+            yPercent: gsap.utils.random(-6, 6),
+            duration: gsap.utils.random(0.25, 0.6),
+            ease: 'power3.out'
+        });
+
+        siguienteMirada = gsap.delayedCall(gsap.utils.random(0.8, 2.6), mirar);
+    }
+
+    function dejarDeMirar() {
+        if (siguienteMirada) siguienteMirada.kill();
+    }
+
+    ScrollTrigger.create({
+        trigger: '.final',
+        start: 'top 80%',
+        end: 'bottom top',
+        onEnter: mirar,
+        onEnterBack: mirar,
+        onLeave: dejarDeMirar,
+        onLeaveBack: dejarDeMirar
     });
 }
